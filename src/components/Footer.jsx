@@ -1,0 +1,111 @@
+import { useState } from 'react'
+import Logo from './Logo.jsx'
+import footerLine from '../assets/home/footer-line.svg'
+import mailIcon from '../assets/home/icon-mail.svg'
+import facebook from '../assets/home/social-facebook.svg'
+import twitter from '../assets/home/social-twitter.svg'
+import linkedin from '../assets/home/social-linkedin.svg'
+import xLogo from '../assets/home/social-x.svg'
+import newsletterMail from '../assets/home/newsletter-mail.svg'
+import { FOOTER_COLUMNS, SUPPORT_EMAIL } from '../data/site.js'
+
+const SOCIALS = [
+  { label: 'Facebook', icon: facebook, href: '#' },
+  { label: 'Twitter', icon: twitter, href: '#' },
+  { label: 'LinkedIn', icon: linkedin, href: '#' },
+  { label: 'X', icon: xLogo, href: '#' },
+]
+
+export default function Footer() {
+  const [email, setEmail] = useState('')
+  const [subscribed, setSubscribed] = useState(false)
+
+  const subscribe = (e) => {
+    e.preventDefault()
+    if (!email) return
+    setSubscribed(true)
+    setEmail('')
+  }
+
+  return (
+    <footer className="mx-auto flex w-full max-w-[1432px] flex-col items-center gap-[40px] px-[16px]">
+      <div className="flex w-full flex-col items-center gap-[64px] lg:gap-[96px]">
+        <img alt="" src={footerLine} className="h-px w-full" />
+        <div className="flex flex-wrap items-start justify-center gap-x-[45px] gap-y-[32px]">
+          <div className="flex flex-col gap-[16px]">
+            <Logo />
+            <div className="flex items-center gap-[8px]">
+              <img alt="" src={mailIcon} className="size-[24px]" />
+              <a href={`mailto:${SUPPORT_EMAIL}`} className="text-[16px] leading-[26px] capitalize text-muted underline">
+                {SUPPORT_EMAIL}
+              </a>
+            </div>
+            <div className="flex items-center gap-[24px]">
+              {SOCIALS.map((s) => (
+                <a key={s.label} href={s.href} aria-label={s.label} className="transition hover:opacity-80">
+                  <img alt="" src={s.icon} className="size-[20px]" />
+                </a>
+              ))}
+            </div>
+          </div>
+
+          {FOOTER_COLUMNS.map((col) => (
+            <div key={col.title} className="flex min-w-[64px] flex-col gap-[16px] capitalize text-muted">
+              <p className="text-[20px] leading-[1.5] font-semibold whitespace-nowrap">{col.title}</p>
+              <div className="flex flex-col gap-[16px] text-[16px] leading-[26px]">
+                {col.links.map((link) => (
+                  <a key={link.label} href={link.href} className="whitespace-nowrap hover:text-white">
+                    {link.label}
+                  </a>
+                ))}
+              </div>
+            </div>
+          ))}
+
+          <div className="flex flex-col gap-[29px]">
+            <div className="flex w-[166px] flex-col gap-[16px] capitalize text-muted">
+              <p className="text-[20px] leading-[1.5] font-semibold">Newsletter</p>
+              <p className="text-[16px] leading-[26px]">{subscribed ? 'Thanks for subscribing!' : 'Stay up to date'}</p>
+            </div>
+            <form onSubmit={subscribe} className="rounded-full border border-[#c9c7c7] p-[2px]">
+              <div className="flex items-center gap-[16px] sm:gap-[32px]">
+                <label className="flex items-center gap-[8px] pl-[12px]">
+                  <span className="relative block size-[24px] shrink-0 overflow-hidden">
+                    <span className="absolute inset-[16.67%_8.33%]">
+                      <span className="absolute inset-[-6.25%_-5%]">
+                        <img alt="" src={newsletterMail} className="block size-full max-w-none" />
+                      </span>
+                    </span>
+                  </span>
+                  <input
+                    type="email"
+                    required
+                    value={email}
+                    onChange={(e) => setEmail(e.target.value)}
+                    placeholder="Enter your email"
+                    aria-label="Email address"
+                    className="w-[150px] bg-transparent text-[18px] text-white outline-none placeholder:text-[#ababab]"
+                  />
+                </label>
+                <button
+                  type="submit"
+                  className="min-h-[22px] cursor-pointer rounded-[100px] bg-[#e7eaec] px-[24px] py-[8px] text-center text-[14px] leading-[1.5] font-medium text-[#425465] transition hover:bg-white"
+                >
+                  Subscribe
+                </button>
+              </div>
+            </form>
+          </div>
+        </div>
+      </div>
+
+      <p className="max-w-[1090px] text-center text-[16px] leading-[1.5] text-[#ccc]">
+        PayyMe is a fintech company and is not a bank or an NDIC-insured bank. Banking and related financial services are provided through our
+        partners, who are licensed Payment Solution Service Providers (PSSPs) and work with licensed banking institutions to provide banking services.
+      </p>
+      <div className="flex h-[104px] w-full max-w-[1090px] items-center justify-center">
+        <p className="text-[14px] leading-[26px] capitalize text-muted">© 2026 PayyMe. All rights reserved.</p>
+      </div>
+    </footer>
+  )
+}

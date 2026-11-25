@@ -1,0 +1,120 @@
+import { useState } from 'react'
+import CarouselArrows from '../CarouselArrows.jsx'
+import divider from '../../assets/home/testimonial-divider.svg'
+import cardOutline from '../../assets/home/testimonial-card.svg'
+import glow1 from '../../assets/home/testimonial-glow-1.svg'
+import glow2 from '../../assets/home/testimonial-glow-2.svg'
+import ringA from '../../assets/home/testimonial-ring-a.svg'
+import ringB from '../../assets/home/testimonial-ring-b.svg'
+import avatarMain from '../../assets/home/avatar-main.png'
+import avatar2 from '../../assets/home/avatar-2.png'
+import avatar3 from '../../assets/home/avatar-3.png'
+import avatar4 from '../../assets/home/avatar-4.png'
+import avatar5 from '../../assets/home/avatar-5.png'
+import quoteBadge from '../../assets/home/quote-badge.svg'
+import quoteMark from '../../assets/home/quote-mark.svg'
+
+const TESTIMONIALS = [
+  {
+    quote: 'I no longer have to reject opportunities. Thanks to PayyMe, receiving foreign payments in Tanzania has become much easier!',
+    name: 'Oyinda Bankole',
+    role: 'CEO and Cofounder, TWA Africa',
+  },
+]
+
+const RINGS = [
+  { src: ringA, pos: 'left-[calc(50%-384.21px)] top-[calc(50%+21.22px)]' },
+  { src: ringA, pos: 'left-[calc(50%-363px)] top-1/2' },
+  { src: ringB, pos: 'left-[calc(50%-341.78px)] top-[calc(50%-21.22px)]' },
+]
+
+const SMALL_AVATARS = [
+  { src: avatar2, pos: 'left-[calc(50%-261.5px)] top-[calc(50%-110.5px)]' },
+  { src: avatar3, pos: 'left-[calc(50%-239.5px)] top-[calc(50%+115.5px)]' },
+  { src: avatar4, pos: 'left-[calc(50%-485.5px)] top-[calc(50%-110.5px)]' },
+  { src: avatar5, pos: 'left-[calc(50%-471.5px)] top-[calc(50%+97.5px)]' },
+]
+
+function AvatarCluster() {
+  return (
+    <div className="hidden xl:block">
+      <div className="absolute left-[calc(50%-363.02px)] top-[calc(50%+28.62px)] h-[55.759px] w-[89.069px] -translate-x-1/2 -translate-y-1/2">
+        <div className="absolute inset-[-141.72%_-88.72%]">
+          <img alt="" src={glow2} className="block size-full max-w-none" />
+        </div>
+      </div>
+      <div className="absolute left-[calc(50%-353.96px)] top-[calc(50%+0.38px)] h-[55.759px] w-[86.897px] -translate-x-1/2 -translate-y-1/2">
+        <div className="absolute inset-[-141.72%_-90.94%]">
+          <img alt="" src={glow1} className="block size-full max-w-none" />
+        </div>
+      </div>
+
+      {RINGS.map((ring) => (
+        <div key={ring.pos} className={`absolute flex size-[434.573px] -translate-x-1/2 -translate-y-1/2 items-center justify-center ${ring.pos}`}>
+          <div className="flex-none -rotate-45">
+            <img alt="" src={ring.src} className="block h-[362.648px] w-[251.931px] max-w-none" />
+          </div>
+        </div>
+      ))}
+
+      <div className="absolute left-[calc(50%-363.08px)] top-[calc(50%+6.2px)] size-[142.835px] -translate-x-1/2 -translate-y-1/2">
+        <div className="absolute inset-[-0.63%]">
+          <img alt="" src={avatarMain} className="block size-full max-w-none" />
+        </div>
+      </div>
+      {SMALL_AVATARS.map((a) => (
+        <div key={a.pos} className={`absolute size-[70px] -translate-x-1/2 -translate-y-1/2 ${a.pos}`}>
+          <div className="absolute inset-[-1.29%]">
+            <img alt="" src={a.src} className="block size-full max-w-none" />
+          </div>
+        </div>
+      ))}
+      <img
+        alt=""
+        src={quoteBadge}
+        className="absolute left-[calc(50%-292.52px)] top-[calc(50%+6.58px)] size-[53.375px] -translate-x-1/2 -translate-y-1/2"
+      />
+      <img
+        alt=""
+        src={quoteMark}
+        className="absolute left-[calc(50%-292.51px)] top-[calc(50%+5.45px)] h-[18.042px] w-[23.305px] -translate-x-1/2 -translate-y-1/2"
+      />
+    </div>
+  )
+}
+
+export default function Testimonials() {
+  const [index, setIndex] = useState(0)
+  const t = TESTIMONIALS[index]
+  const step = (dir) => setIndex((i) => (i + dir + TESTIMONIALS.length) % TESTIMONIALS.length)
+
+  return (
+    <section id="reviews" className="mx-auto flex w-full max-w-[1203px] flex-col items-center gap-[8px] px-[16px] xl:px-0">
+      <h2 className="max-w-[1124px] text-center text-[32px] leading-[1.5] font-medium tracking-[-0.5px] text-[#d4d5d7] md:text-[48px]">
+        What customers say about <span className="text-brand">PayyMe.</span>
+      </h2>
+      <div className="flex h-[95px] w-[22px] items-center justify-center">
+        <img alt="" src={divider} className="h-[22px] w-[95px] max-w-none -rotate-90" />
+      </div>
+
+      <div className="relative w-full rounded-[24px] border border-white/15 bg-white/[0.02] p-[24px] xl:h-[477.007px] xl:rounded-none xl:border-0 xl:bg-transparent xl:p-0">
+        <img alt="" src={cardOutline} className="absolute left-[7px] top-[18px] hidden h-[443px] w-[1196px] max-w-none xl:block" />
+        <AvatarCluster />
+
+        <div className="relative flex flex-col gap-[32px] xl:absolute xl:left-[446px] xl:top-[96px] xl:gap-[86px]">
+          <p className="text-[20px] leading-[1.5] text-[#fffffe] md:text-[28px] xl:w-[712px]">{t.quote}</p>
+          <div className="flex flex-col gap-[10px]">
+            <p className="text-[20px] leading-[1.5] font-medium whitespace-nowrap text-[#fffffe] md:text-[24px]">{t.name}</p>
+            <p className="text-[16px] leading-[1.5] text-[#bebebe] md:text-[18px]">{t.role}</p>
+          </div>
+        </div>
+
+        <CarouselArrows
+          onPrev={() => step(-1)}
+          onNext={() => step(1)}
+          className="relative mt-[24px] justify-end xl:absolute xl:left-[1019px] xl:top-[399px] xl:mt-0"
+        />
+      </div>
+    </section>
+  )
+}
