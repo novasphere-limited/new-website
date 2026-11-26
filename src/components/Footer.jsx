@@ -58,18 +58,18 @@ export default function Footer() {
           {FOOTER_COLUMNS.map((col) => {
             const open = openColumn === col.title
             return (
-              <div key={col.title} className="flex min-w-[64px] flex-col capitalize text-muted max-lg:border-b max-lg:border-white/10 lg:gap-[16px]">
+              <div key={col.title} className="flex min-w-[64px] flex-col capitalize text-muted lg:gap-[16px]">
                 <p className="hidden text-[20px] leading-[1.5] font-semibold whitespace-nowrap lg:block">{col.title}</p>
                 <button
                   type="button"
                   onClick={() => setOpenColumn(open ? null : col.title)}
                   aria-expanded={open}
-                  className="flex cursor-pointer items-center justify-between py-[16px] text-left capitalize text-[18px] leading-[1.5] font-semibold lg:hidden"
+                  className="flex cursor-pointer items-center justify-between px-[16px] py-[14px] text-left capitalize text-[18px] leading-[1.5] font-bold text-white lg:hidden"
                 >
                   {col.title}
                   <img alt="" src={arrowDown} className={`size-[22px] transition-transform duration-200 ${open ? 'rotate-180' : ''}`} />
                 </button>
-                <div className={`flex-col gap-[16px] text-[16px] leading-[26px] max-lg:pb-[20px] max-lg:pl-[4px] lg:flex ${open ? 'flex' : 'hidden'}`}>
+                <div className={`flex-col gap-[16px] text-[16px] leading-[26px] max-lg:pb-[16px] max-lg:pl-[20px] lg:flex ${open ? 'flex' : 'hidden'}`}>
                   {col.links.map((link) => (
                     <Link key={link.label} to={link.to} className="hover:text-white lg:whitespace-nowrap">
                       {link.label}
@@ -117,11 +117,11 @@ export default function Footer() {
         </div>
       </div>
 
-      <p className="max-w-[1090px] text-[14px] leading-[1.6] text-[#ccc] md:text-center md:text-[16px] md:leading-[1.5]">
+      <p className="max-w-[1090px] text-center text-[14px] leading-[1.6] text-[#ccc] md:text-[16px] md:leading-[1.5]">
         PayyMe is a fintech company and is not a bank or an NDIC-insured bank. Banking and related financial services are provided through our
         partners, who are licensed Payment Solution Service Providers (PSSPs) and work with licensed banking institutions to provide banking services.
       </p>
-      <div className="flex h-[72px] w-full max-w-[1090px] items-center md:h-[104px] md:justify-center">
+      <div className="flex h-[72px] w-full max-w-[1090px] items-center justify-center md:h-[104px]">
         <p className="text-[14px] leading-[26px] capitalize text-muted">© 2026 PayyMe. All rights reserved.</p>
       </div>
     </footer>

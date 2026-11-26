@@ -1,5 +1,5 @@
 import ring from '../../assets/home/why-ring.svg'
-import phone from '../../assets/home/why-phone.png'
+import phone from '../../assets/home/why-phone.webp'
 
 const REASONS = [
   {
@@ -48,9 +48,14 @@ export default function WhyChoose() {
         <div className="absolute left-[1119.4px] top-[-140px] size-[384px] rounded-full bg-brand opacity-30 blur-[120px]" />
         <div className="absolute left-[-49px] top-[715px] size-[256px] rounded-full bg-[#fde598] opacity-30 blur-[120px]" />
 
-        <h2 className="relative pt-[12px] text-[34px] leading-[1.5] font-semibold text-white md:text-[48px]">
+        <h2 className="relative text-[30px] leading-[1.5] font-bold text-white md:pt-[12px] md:text-[48px] md:font-semibold">
           Why Choose <span className="text-brand">PayyMe?</span>
         </h2>
+
+        {/* Phones and tablets: the app screen sits between the heading and the cards. */}
+        <div className="relative mx-auto mt-[24px] h-[290px] w-[173.5px] overflow-hidden xl:hidden">
+          <img alt="" src={phone} className="absolute left-[-17.87%] top-[-12.2%] h-[139.34%] w-[130.06%] max-w-none" />
+        </div>
 
         <div className="relative mt-[32px] grid gap-[24px] sm:grid-cols-2 xl:mt-[56px] xl:grid-cols-[332px_330px] xl:gap-x-[29px]">
           {REASONS.map((r) => (
@@ -60,8 +65,8 @@ export default function WhyChoose() {
             >
               <p className={r.large ? 'h-[46.238px] text-[38.363px] leading-[46.036px]' : 'text-[31.528px] leading-[37.834px]'}>{r.icon}</p>
               <h3 className="pt-[16.815px] text-[18.917px] leading-[29.426px] font-bold text-white">{r.title}</h3>
-              <p className="max-w-[282px] pt-[8.407px] text-[16.815px] leading-[23.909px] text-white/50">{r.body}</p>
-              <div className="pt-[16.815px]">
+              <p className="pt-[8.407px] text-[16px] leading-[1.45] text-white/80 md:max-w-[282px] md:text-[16.815px] md:leading-[23.909px] md:text-white/50">{r.body}</p>
+              <div className="hidden pt-[16.815px] md:block">
                 <div className="h-[2.102px] w-[33.63px] bg-brand" />
               </div>
             </div>

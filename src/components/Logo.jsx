@@ -1,4 +1,4 @@
-import logo from '../assets/home/logo.png'
+import logo from '../assets/home/logo.webp'
 
 // The logo PNG holds the mark and the wordmark; each is cropped out of it as in the design.
 export default function Logo({ className = '' }) {

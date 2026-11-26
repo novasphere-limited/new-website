@@ -1,5 +1,6 @@
 import { useState } from 'react'
 import CarouselArrows from '../CarouselArrows.jsx'
+import SliderDots from '../SliderDots.jsx'
 import useAutoAdvance from '../../hooks/useAutoAdvance.js'
 import divider from '../../assets/home/testimonial-divider.svg'
 import cardOutline from '../../assets/home/testimonial-card.svg'
@@ -46,7 +47,7 @@ const SPOTS = [
 // centre (238.5, 244.5) and shown on its own above the quote.
 function AvatarCluster({ turn }) {
   return (
-    <div className="pointer-events-none relative -mx-[24px] -mt-[8px] h-[300px] overflow-hidden xl:static xl:m-0 xl:h-auto xl:overflow-visible">
+    <div className="pointer-events-none relative mb-[16px] h-[300px] overflow-hidden xl:static xl:m-0 xl:h-auto xl:overflow-visible">
       <div className="absolute left-1/2 top-1/2 h-[477px] w-[1203px] origin-[238.5px_244.5px] -translate-x-[238.5px] -translate-y-[244.5px] scale-[0.66] xl:left-0 xl:top-0 xl:translate-none xl:scale-100">
         <div className="absolute left-[calc(50%-363.02px)] top-[calc(50%+28.62px)] h-[55.759px] w-[89.069px] -translate-x-1/2 -translate-y-1/2">
           <div className="absolute inset-[-141.72%_-88.72%]">
@@ -104,14 +105,14 @@ export default function Testimonials() {
 
   return (
     <section id="reviews" className="mx-auto flex w-full max-w-[1203px] flex-col items-center gap-[8px] px-[16px] xl:px-0">
-      <h2 className="max-w-[1124px] text-center text-[32px] leading-[1.5] font-medium tracking-[-0.5px] text-[#d4d5d7] md:text-[48px]">
+      <h2 className="max-w-[1124px] text-center text-[32px] leading-[1.5] font-bold tracking-[-0.5px] text-[#d4d5d7] md:text-[48px] md:font-medium">
         What customers say about <span className="text-brand">PayyMe.</span>
       </h2>
       <div className="flex h-[95px] w-[22px] items-center justify-center">
         <img alt="" src={divider} className="h-[22px] w-[95px] max-w-none -rotate-90" />
       </div>
 
-      <div {...auto} className="relative w-full rounded-[24px] border border-white/15 bg-white/[0.02] p-[24px] xl:h-[477.007px] xl:rounded-none xl:border-0 xl:bg-transparent xl:p-0">
+      <div {...auto} className="relative w-full xl:h-[477.007px]">
         <img alt="" src={cardOutline} className="absolute left-[7px] top-[18px] hidden h-[443px] w-[1196px] max-w-none xl:block" />
         <AvatarCluster turn={turn} />
 
@@ -123,11 +124,10 @@ export default function Testimonials() {
           </div>
         </div>
 
-        <CarouselArrows
-          onPrev={() => step(-1)}
-          onNext={() => step(1)}
-          className="relative mt-[24px] justify-end xl:absolute xl:left-[1019px] xl:top-[399px] xl:mt-0"
-        />
+        <SliderDots count={AVATARS.length} active={turn} onSelect={setTurn} className="mt-[32px] xl:hidden" />
+        <div className="hidden xl:block">
+          <CarouselArrows onPrev={() => step(-1)} onNext={() => step(1)} className="absolute left-[1019px] top-[399px]" />
+        </div>
       </div>
     </section>
   )

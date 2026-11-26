@@ -1,8 +1,8 @@
 import { APP_STORE_URL, GOOGLE_PLAY_URL } from '../data/site.js'
 
-export default function StoreButtons({ googlePlay, appStore, className = '', buttonClassName = 'h-[50px] w-[175px]' }) {
+export default function StoreButtons({ googlePlay, appStore, className = 'flex-wrap gap-[7px]', buttonClassName = 'h-[50px] w-[175px]' }) {
   return (
-    <div className={`flex flex-wrap gap-[7px] ${className}`}>
+    <div className={`flex ${className}`}>
       <a
         href={GOOGLE_PLAY_URL}
         target="_blank"

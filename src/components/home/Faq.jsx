@@ -31,21 +31,25 @@ const FAQS = [
 
 function FaqItem({ item, open, onToggle }) {
   return (
-    <div className="min-h-[85.6px] overflow-hidden rounded-[16px] border-[0.8px] border-white/10 bg-white/5">
+    // Phones: flush dark cards with a chevron, as in the mobile design; desktop keeps the bordered cards.
+    <div className="overflow-hidden rounded-[10px] bg-[#09130e] md:min-h-[85.6px] md:rounded-[16px] md:border-[0.8px] md:border-white/10 md:bg-white/5">
       <button
         type="button"
         onClick={onToggle}
         aria-expanded={open}
-        className="flex w-full cursor-pointer items-start justify-between gap-[16px] px-[24px] py-[20px] text-left"
+        className="flex w-full cursor-pointer items-center justify-between gap-[16px] p-[16px] text-left md:items-start md:px-[24px] md:py-[20px]"
       >
-        <span className="max-w-[327px] text-[16px] leading-[1.5] font-medium text-white">{item.q}</span>
-        <span className="flex shrink-0 pt-[2px]">
-          <span className="flex size-[24px] items-center justify-center rounded-full border-[0.8px] border-white/20">
-            <img alt="" src={plusIcon} className={`size-[10px] transition-transform ${open ? 'rotate-45' : ''}`} />
+        <span className="max-w-[327px] text-[16px] leading-[1.5] font-bold text-[#fffffe] md:font-medium md:text-white">{item.q}</span>
+        <span className="flex shrink-0 md:pt-[2px]">
+          <span className="flex size-[24px] items-center justify-center rounded-full border-[0.8px] border-[#6b7280] md:border-white/20">
+            <svg viewBox="0 0 24 24" fill="none" aria-hidden className={`size-[16px] transition-transform md:hidden ${open ? 'rotate-180' : ''}`}>
+              <path d="M6.4 9.2 12 14.8l5.6-5.6" stroke="#fffffe" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
+            </svg>
+            <img alt="" src={plusIcon} className={`hidden size-[10px] transition-transform md:block ${open ? 'rotate-45' : ''}`} />
           </span>
         </span>
       </button>
-      {open && <p className="px-[24px] pb-[20px] text-[15px] leading-[1.6] text-white/60">{item.a}</p>}
+      {open && <p className="px-[16px] pb-[16px] text-[15px] leading-[1.6] text-white/60 md:px-[24px] md:pb-[20px]">{item.a}</p>}
     </div>
   )
 }
@@ -58,8 +62,8 @@ export default function Faq() {
       <div className="absolute left-[1070.4px] top-[320.61px] size-[256px] rounded-full bg-brand opacity-30 blur-[133px]" />
       <div className="relative mx-auto w-full max-w-[896px] px-[16px] pt-[27px] md:px-[24px]">
         <div className="h-[21px]" />
-        <h2 className="pt-[12px] text-center text-[32px] leading-[1.5] font-semibold text-white md:text-[48px]">Frequently Asked Questions</h2>
-        <div className="grid items-start gap-[16px] pt-[40px] md:grid-cols-2 md:pt-[56px]">
+        <h2 className="pt-[12px] text-[30px] leading-[1.23] font-bold text-white md:text-center md:text-[48px] md:leading-[1.5] md:font-semibold">Frequently Asked Questions</h2>
+        <div className="grid items-start gap-0 pt-[16px] md:grid-cols-2 md:gap-[16px] md:pt-[56px]">
           {FAQS.map((item, i) => (
             <FaqItem key={item.q} item={item} open={openIndex === i} onToggle={() => setOpenIndex(openIndex === i ? null : i)} />
           ))}

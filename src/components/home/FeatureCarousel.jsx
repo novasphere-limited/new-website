@@ -1,18 +1,17 @@
 import { useEffect, useRef, useState } from 'react'
 import CarouselArrows from '../CarouselArrows.jsx'
+import SliderDots from '../SliderDots.jsx'
 import useAutoAdvance, { scrollTrackForward } from '../../hooks/useAutoAdvance.js'
-import escrowBg from '../../assets/home/card-escrow-bg.png'
-import escrowObject from '../../assets/home/card-escrow-object.png'
-import splitBg from '../../assets/home/card-split-bg.png'
-import requestBg from '../../assets/home/card-request-bg.png'
-import requestPhoto from '../../assets/home/card-request-photo.png'
-import invoiceBg from '../../assets/home/card-invoice-bg.png'
+import escrowBg from '../../assets/home/card-escrow-bg.webp'
+import escrowObject from '../../assets/home/card-escrow-object.webp'
+import splitBg from '../../assets/home/card-split-bg.webp'
+import requestBg from '../../assets/home/card-request-bg.webp'
+import requestPhoto from '../../assets/home/card-request-photo.webp'
+import invoiceBg from '../../assets/home/card-invoice-bg.webp'
 
-const CARD_STEP = 824 // card width + gap
-
-const CARD = 'relative h-[440px] w-[86vw] shrink-0 snap-start overflow-hidden rounded-[12px] md:h-[560px] md:w-[800px]'
-const LABEL = 'absolute left-[6%] top-[62px] -translate-y-1/2 text-[16px] leading-[1.5] uppercase whitespace-nowrap text-white md:text-[18.917px]'
-const BODY = 'absolute bottom-[8.57%] left-[6%] right-[9%] text-[22px] leading-[1.5] font-medium text-white md:text-[32px]'
+const CARD = 'relative h-[365px] w-[min(321px,82vw)] shrink-0 snap-start overflow-hidden rounded-[12px] md:h-[560px] md:w-[800px]'
+const LABEL = 'absolute left-[6%] top-[26px] -translate-y-1/2 text-[13px] leading-[1.5] uppercase whitespace-nowrap text-white md:top-[62px] md:text-[18.917px]'
+const BODY = 'absolute bottom-[8.57%] left-[6%] right-[9%] text-[17px] leading-[1.5] font-medium text-white md:text-[32px]'
 
 function EscrowCard() {
   return (
@@ -77,12 +76,17 @@ export default function FeatureCarousel() {
   const trackRef = useRef(null)
   const [atStart, setAtStart] = useState(true)
   const [atEnd, setAtEnd] = useState(false)
+  const [active, setActive] = useState(0)
+
+  // One card width plus the gap; cards are narrower on phones.
+  const stepOf = (el) => el.firstElementChild.offsetWidth + parseFloat(getComputedStyle(el).columnGap || 0)
 
   const updateEdges = () => {
     const el = trackRef.current
     if (!el) return
     setAtStart(el.scrollLeft <= 4)
     setAtEnd(el.scrollLeft + el.clientWidth >= el.scrollWidth - 4)
+    setActive(Math.round(el.scrollLeft / stepOf(el)))
   }
 
   useEffect(() => {
@@ -93,13 +97,16 @@ export default function FeatureCarousel() {
 
   const scroll = (dir) => {
     const el = trackRef.current
-    const step = Math.min(CARD_STEP, el.clientWidth * 0.86 + 24)
-    el.scrollBy({ left: dir * step, behavior: 'smooth' })
+    el.scrollBy({ left: dir * stepOf(el), behavior: 'smooth' })
+  }
+  const goTo = (i) => {
+    const el = trackRef.current
+    el.scrollTo({ left: i * stepOf(el), behavior: 'smooth' })
   }
 
   const auto = useAutoAdvance(() => {
     const el = trackRef.current
-    if (el) scrollTrackForward(el, Math.min(CARD_STEP, el.clientWidth * 0.86 + 24))
+    if (el) scrollTrackForward(el, stepOf(el))
   })
 
   return (
@@ -112,7 +119,7 @@ export default function FeatureCarousel() {
         ref={trackRef}
         onScroll={updateEdges}
         {...auto}
-        className="no-scrollbar mt-[40px] flex snap-x snap-mandatory gap-[24px] overflow-x-auto px-[16px] md:mt-[60px] md:px-0"
+        className="no-scrollbar mt-[28px] flex snap-x snap-mandatory scroll-px-[16px] gap-[15px] overflow-x-auto px-[16px] md:mt-[60px] md:scroll-px-0 md:gap-[24px] md:px-0"
       >
         <EscrowCard />
         <SplitCard />
@@ -120,13 +127,18 @@ export default function FeatureCarousel() {
         <InvoiceCard />
       </div>
 
-      <CarouselArrows
-        onPrev={() => scroll(-1)}
-        onNext={() => scroll(1)}
-        prevDisabled={atStart}
-        nextDisabled={atEnd}
-        className="mt-[24px] justify-end px-[16px] md:absolute md:right-[120.25px] md:top-[772px] md:mt-0 md:px-0"
-      />
+      {/* Phones: page dots under the first card, as in the mobile design. */}
+      <SliderDots count={4} active={active} onSelect={goTo} className="mt-[16px] md:hidden" />
+
+      <div className="hidden md:block">
+        <CarouselArrows
+          onPrev={() => scroll(-1)}
+          onNext={() => scroll(1)}
+          prevDisabled={atStart}
+          nextDisabled={atEnd}
+          className="absolute right-[120.25px] top-[772px]"
+        />
+      </div>
     </section>
   )
 }

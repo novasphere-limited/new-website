@@ -2,9 +2,9 @@ import StoreButtons from '../StoreButtons.jsx'
 import dot from '../../assets/home/dot.svg'
 import googlePlay from '../../assets/home/google-play.png'
 import appStore from '../../assets/home/app-store.png'
-import phone1 from '../../assets/home/hero-phone-1.png'
-import phone2 from '../../assets/home/hero-phone-2.png'
-import phone3 from '../../assets/home/hero-phone-3.png'
+import phone1 from '../../assets/home/hero-phone-1.webp'
+import phone2 from '../../assets/home/hero-phone-2.webp'
+import phone3 from '../../assets/home/hero-phone-3.webp'
 import phoneShadow from '../../assets/home/phone-shadow.png'
 import qrCode from '../../assets/home/qr-code.png'
 import qrLogo from '../../assets/home/qr-logo.png'
@@ -55,17 +55,22 @@ export default function Hero() {
             ))}
           </div>
           <div className="flex flex-col gap-[8px]">
-            <h1 className="text-[38px] leading-[1.5] font-semibold text-brand-50 md:text-[52px] xl:text-[60px]">
+            <h1 className="text-[40px] leading-[1.25] font-bold text-brand-50 md:text-[52px] md:leading-[1.5] md:font-semibold xl:text-[60px]">
               Get More Control over payments with <span className="text-brand-500">PayyMe</span>
             </h1>
             <p className="max-w-[687px] text-[16px] leading-[1.5] capitalize text-gray-200 md:text-[18px]">
               Pay, Send and receive money,&nbsp; Request and Approve, pay bills or Transact with Escrow.
             </p>
           </div>
-          <StoreButtons googlePlay={googlePlay} appStore={appStore} />
+          <StoreButtons
+            googlePlay={googlePlay}
+            appStore={appStore}
+            className="w-full flex-nowrap gap-[12px] sm:w-auto sm:gap-[7px]"
+            buttonClassName="h-[49px] flex-1 sm:h-[50px] sm:w-[175px] sm:flex-none"
+          />
         </div>
 
-        <div className="-mb-[132px] hidden origin-top scale-[0.75] sm:block md:-mb-[53px] md:scale-90 xl:mb-0 xl:scale-100">
+        <div className="-mt-[16px] -mb-[238px] origin-top scale-[0.55] sm:mt-0 sm:-mb-[132px] sm:scale-[0.75] md:-mb-[53px] md:scale-90 xl:mb-0 xl:scale-100">
           <HeroPhones />
         </div>
       </div>

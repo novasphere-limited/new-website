@@ -2,6 +2,7 @@ import { useMemo, useRef, useState } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
 import PageShell from '../components/PageShell.jsx'
 import CarouselArrows from '../components/CarouselArrows.jsx'
+import SliderDots from '../components/SliderDots.jsx'
 import useAutoAdvance, { scrollTrackForward } from '../hooks/useAutoAdvance.js'
 import { HOW_WE_WORK, JOBS, TEAMS } from '../data/careers.js'
 import searchIcon from '../assets/blog/search.svg'
@@ -14,8 +15,13 @@ const ICONS = [shipIcon, ownIcon, writeIcon, trustIcon]
 
 function HowWeWork() {
   const track = useRef(null)
-  const scroll = (dir) => track.current?.scrollBy({ left: dir * 412, behavior: 'smooth' })
-  const auto = useAutoAdvance(() => scrollTrackForward(track.current, 412))
+  const [active, setActive] = useState(0)
+  // One card plus the gap; cards are narrower on phones.
+  const stepOf = (el) => el.firstElementChild.offsetWidth + parseFloat(getComputedStyle(el).columnGap || 0)
+  const scroll = (dir) => track.current?.scrollBy({ left: dir * stepOf(track.current), behavior: 'smooth' })
+  const goTo = (i) => track.current?.scrollTo({ left: i * stepOf(track.current), behavior: 'smooth' })
+  const onScroll = () => setActive(Math.round(track.current.scrollLeft / stepOf(track.current)))
+  const auto = useAutoAdvance(() => track.current && scrollTrackForward(track.current, stepOf(track.current)))
   return (
     <section className="mx-auto mt-[64px] max-w-[1200px] px-[16px] xl:mt-[96px] xl:px-0">
       <h2 className="pt-[16px] text-[36px] leading-[1.02] font-semibold tracking-[-1.2px] text-gray-200 md:text-[48px]">How we work</h2>
@@ -23,7 +29,7 @@ function HowWeWork() {
         Every PayyMe team ships work that touches someone&apos;s rent, payroll or school fees. So we hire for judgment as much as skill, then give
         people the room to use it.
       </p>
-      <div ref={track} {...auto} className="no-scrollbar mt-[32px] flex snap-x gap-[24px] overflow-x-auto xl:mr-[-120px]">
+      <div ref={track} onScroll={onScroll} {...auto} className="no-scrollbar mt-[32px] flex snap-x gap-[24px] overflow-x-auto xl:mr-[-120px]">
         {HOW_WE_WORK.map((c, i) => (
           <div
             key={c.n}
@@ -40,7 +46,10 @@ function HowWeWork() {
           </div>
         ))}
       </div>
-      <CarouselArrows onPrev={() => scroll(-1)} onNext={() => scroll(1)} className="mt-[24px]" />
+      <SliderDots count={HOW_WE_WORK.length} active={active} onSelect={goTo} className="mt-[20px] md:hidden" />
+      <div className="hidden md:block">
+        <CarouselArrows onPrev={() => scroll(-1)} onNext={() => scroll(1)} className="mt-[24px]" />
+      </div>
     </section>
   )
 }

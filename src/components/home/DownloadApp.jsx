@@ -2,9 +2,9 @@ import StoreButtons from '../StoreButtons.jsx'
 import googlePlay from '../../assets/home/download-google-play.png'
 import appStore from '../../assets/home/download-app-store.png'
 import shadow from '../../assets/home/download-shadow.png'
-import phone5 from '../../assets/home/download-phone-5.png'
-import phone6 from '../../assets/home/download-phone-6.png'
-import phone7 from '../../assets/home/download-phone-7.png'
+import phone5 from '../../assets/home/download-phone-5.webp'
+import phone6 from '../../assets/home/download-phone-6.webp'
+import phone7 from '../../assets/home/download-phone-7.webp'
 import ringsLeft from '../../assets/home/download-rings-left.svg'
 import ringsRight from '../../assets/home/download-rings-right.svg'
 import swirl from '../../assets/home/download-swirl.svg'
@@ -118,7 +118,7 @@ export default function DownloadApp({ title = 'Download the PayyMe app', id = 'd
           <StoreButtons
             googlePlay={googlePlay}
             appStore={appStore}
-            className="gap-[24px] xl:gap-[7px]"
+            className="flex-wrap gap-[24px] xl:gap-[7px]"
             buttonClassName="h-[42.3px] w-[148px] xl:h-[50px] xl:w-[175px]"
           />
         </div>

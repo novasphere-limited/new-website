@@ -1,11 +1,12 @@
 import { useRef, useState } from 'react'
 import PageShell from '../components/PageShell.jsx'
+import SliderDots from '../components/SliderDots.jsx'
 import useAutoAdvance, { scrollTrackForward } from '../hooks/useAutoAdvance.js'
-import story1 from '../assets/about/story-1.png'
-import story2 from '../assets/about/story-2.png'
-import story3 from '../assets/about/story-3.png'
-import story4 from '../assets/about/story-4.png'
-import mission from '../assets/about/mission.png'
+import story1 from '../assets/about/story-1.webp'
+import story2 from '../assets/about/story-2.webp'
+import story3 from '../assets/about/story-3.webp'
+import story4 from '../assets/about/story-4.webp'
+import mission from '../assets/about/mission.webp'
 import missionUnderline from '../assets/about/mission-underline.svg'
 
 const STORY = [
@@ -45,17 +46,7 @@ function StorySlider() {
           <img key={src} alt="" src={src} className="h-[280px] w-full shrink-0 snap-start object-cover sm:h-[380px]" />
         ))}
       </div>
-      <div className="mt-[14px] flex justify-center gap-[8px]">
-        {STORY_PHOTOS.map((src, i) => (
-          <button
-            key={src}
-            type="button"
-            aria-label={`Show photo ${i + 1}`}
-            onClick={() => goTo(i)}
-            className={`h-[8px] cursor-pointer rounded-full transition-all ${i === active ? 'w-[24px] bg-brand' : 'w-[8px] bg-white/30'}`}
-          />
-        ))}
-      </div>
+      <SliderDots count={STORY_PHOTOS.length} active={active} onSelect={goTo} className="mt-[14px]" />
     </div>
   )
 }
