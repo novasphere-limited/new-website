@@ -1,5 +1,6 @@
 import { useState } from 'react'
 import CarouselArrows from '../CarouselArrows.jsx'
+import useAutoAdvance from '../../hooks/useAutoAdvance.js'
 import divider from '../../assets/home/testimonial-divider.svg'
 import cardOutline from '../../assets/home/testimonial-card.svg'
 import glow1 from '../../assets/home/testimonial-glow-1.svg'
@@ -87,6 +88,7 @@ export default function Testimonials() {
   const [index, setIndex] = useState(0)
   const t = TESTIMONIALS[index]
   const step = (dir) => setIndex((i) => (i + dir + TESTIMONIALS.length) % TESTIMONIALS.length)
+  const auto = useAutoAdvance(() => step(1), 6000)
 
   return (
     <section id="reviews" className="mx-auto flex w-full max-w-[1203px] flex-col items-center gap-[8px] px-[16px] xl:px-0">
@@ -97,7 +99,7 @@ export default function Testimonials() {
         <img alt="" src={divider} className="h-[22px] w-[95px] max-w-none -rotate-90" />
       </div>
 
-      <div className="relative w-full rounded-[24px] border border-white/15 bg-white/[0.02] p-[24px] xl:h-[477.007px] xl:rounded-none xl:border-0 xl:bg-transparent xl:p-0">
+      <div {...auto} className="relative w-full rounded-[24px] border border-white/15 bg-white/[0.02] p-[24px] xl:h-[477.007px] xl:rounded-none xl:border-0 xl:bg-transparent xl:p-0">
         <img alt="" src={cardOutline} className="absolute left-[7px] top-[18px] hidden h-[443px] w-[1196px] max-w-none xl:block" />
         <AvatarCluster />
 

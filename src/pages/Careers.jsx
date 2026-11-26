@@ -2,6 +2,7 @@ import { useMemo, useRef, useState } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
 import PageShell from '../components/PageShell.jsx'
 import CarouselArrows from '../components/CarouselArrows.jsx'
+import useAutoAdvance, { scrollTrackForward } from '../hooks/useAutoAdvance.js'
 import { HOW_WE_WORK, JOBS, TEAMS } from '../data/careers.js'
 import searchIcon from '../assets/blog/search.svg'
 import shipIcon from '../assets/careers/ship.svg'
@@ -14,6 +15,7 @@ const ICONS = [shipIcon, ownIcon, writeIcon, trustIcon]
 function HowWeWork() {
   const track = useRef(null)
   const scroll = (dir) => track.current?.scrollBy({ left: dir * 412, behavior: 'smooth' })
+  const auto = useAutoAdvance(() => scrollTrackForward(track.current, 412))
   return (
     <section className="mx-auto mt-[64px] max-w-[1200px] px-[16px] xl:mt-[96px] xl:px-0">
       <h2 className="pt-[16px] text-[36px] leading-[1.02] font-semibold tracking-[-1.2px] text-gray-200 md:text-[48px]">How we work</h2>
@@ -21,7 +23,7 @@ function HowWeWork() {
         Every PayyMe team ships work that touches someone&apos;s rent, payroll or school fees. So we hire for judgment as much as skill, then give
         people the room to use it.
       </p>
-      <div ref={track} className="no-scrollbar mt-[32px] flex snap-x gap-[24px] overflow-x-auto xl:mr-[-120px]">
+      <div ref={track} {...auto} className="no-scrollbar mt-[32px] flex snap-x gap-[24px] overflow-x-auto xl:mr-[-120px]">
         {HOW_WE_WORK.map((c, i) => (
           <div
             key={c.n}

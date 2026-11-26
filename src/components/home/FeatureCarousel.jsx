@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
 import CarouselArrows from '../CarouselArrows.jsx'
+import useAutoAdvance, { scrollTrackForward } from '../../hooks/useAutoAdvance.js'
 import escrowBg from '../../assets/home/card-escrow-bg.png'
 import escrowObject from '../../assets/home/card-escrow-object.png'
 import splitBg from '../../assets/home/card-split-bg.png'
@@ -96,6 +97,11 @@ export default function FeatureCarousel() {
     el.scrollBy({ left: dir * step, behavior: 'smooth' })
   }
 
+  const auto = useAutoAdvance(() => {
+    const el = trackRef.current
+    if (el) scrollTrackForward(el, Math.min(CARD_STEP, el.clientWidth * 0.86 + 24))
+  })
+
   return (
     <section id="features" className="relative mx-auto w-full max-w-[1440px] overflow-hidden md:h-[840px]">
       <h2 className="mx-[16px] max-w-[757px] text-[32px] leading-[1.25] font-semibold text-white md:mx-0 md:ml-[117px] md:text-[48px] md:leading-[60px]">
@@ -105,6 +111,7 @@ export default function FeatureCarousel() {
       <div
         ref={trackRef}
         onScroll={updateEdges}
+        {...auto}
         className="no-scrollbar mt-[40px] flex snap-x snap-mandatory gap-[24px] overflow-x-auto px-[16px] md:mt-[60px] md:px-0"
       >
         <EscrowCard />
