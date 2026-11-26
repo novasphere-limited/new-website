@@ -46,10 +46,51 @@ function Star({ src, x, y, size, box, angle }) {
   )
 }
 
+// The three phones and their shadows, laid out in the 1202×575 desktop frame.
+function PhoneFan() {
+  return (
+    <>
+      <Phone src={phone6} x={1094.2} y={270.4} w={309.401} h={391.493} angle={-8.92} />
+      <Shadow x={1102.2} y={273} angle={18.11} />
+      <Phone src={phone7} x={955.5} y={273.5} w={299.812} h={379.359} angle={-5.21} />
+      <Shadow x={999.8} y={267.6} angle={27.89} />
+      <Phone src={phone5} x={799.5} y={276.2} w={305.06} h={386} angle={-3.73} />
+    </>
+  )
+}
+
+// Phones and tablets, from the mobile design: the same fan at 62% size under the
+// buttons, over a warm glow and three faint rings, running off the right edge.
+const MOBILE_SCALE = 0.6245
+const FAN_ORIGIN = { x: 634.77, y: 73.48 } // top-left of the fan in the desktop frame
+
+function MobilePhones() {
+  return (
+    <div className="pointer-events-none relative -mx-[16px] h-[320px] xl:hidden">
+      <div className="absolute -top-[110px] left-[4%] h-[470px] w-[100%] rounded-full bg-[radial-gradient(closest-side,#fff0b0,#ffc27a_45%,#ff8a5c_72%,transparent)] blur-[24px]" />
+      <div className="absolute inset-0 overflow-hidden">
+        {[0, 17.27, 34.54].map((d) => (
+          <div
+            key={d}
+            className="absolute size-[351px] rounded-full border-[0.54px] border-white/25"
+            style={{ left: 16 + 67.6 + d, top: -35.25 + d * 0.98 }}
+          />
+        ))}
+        <div
+          className="absolute left-0 top-0 h-[575px] w-[1202px] origin-top-left"
+          style={{ transform: `translate(${16 - FAN_ORIGIN.x * MOBILE_SCALE}px, ${-FAN_ORIGIN.y * MOBILE_SCALE}px) scale(${MOBILE_SCALE})` }}
+        >
+          <PhoneFan />
+        </div>
+      </div>
+    </div>
+  )
+}
+
 export default function DownloadApp({ title = 'Download the PayyMe app', id = 'download' }) {
   return (
     <section id={id} className="mx-auto w-full max-w-[1202px] px-[16px] xl:px-0">
-      <div className="relative overflow-hidden rounded-[15px] border border-white/33 bg-[#1a1a1a] px-[24px] py-[56px] md:px-[48px] xl:h-[575px] xl:p-0">
+      <div className="relative pt-[32px] xl:h-[575px] xl:overflow-hidden xl:rounded-[15px] xl:border xl:border-white/33 xl:bg-[#1a1a1a] xl:p-0">
         <div className="hidden xl:block">
           <Shadow x={889.3} y={292} angle={18.11} />
           <img alt="" src={ringsLeft} className="absolute left-[calc(50%-514.26px)] top-[229px] size-[719.488px] max-w-none -translate-x-1/2" />
@@ -67,20 +108,25 @@ export default function DownloadApp({ title = 'Download the PayyMe app', id = 'd
           <Star src={star6} x="calc(50% - 100.06px)" y={375} box={67.882} size={48} angle={45} />
         </div>
 
-        <div className="relative flex flex-col gap-[40px] xl:absolute xl:left-[48px] xl:top-1/2 xl:-translate-y-1/2">
-          <div className="flex flex-col gap-[8px] capitalize text-white">
-            <h2 className="text-[32px] leading-[1.5] font-semibold md:text-[48px] xl:min-w-[633px] xl:whitespace-nowrap">{title}</h2>
-            <p className="text-[16px] leading-[1.5] md:text-[18px]">Download PayyMe to send money, request a payment or pay a bill.</p>
+        <div className="relative z-10 flex flex-col gap-[20px] xl:absolute xl:left-[48px] xl:top-1/2 xl:-translate-y-1/2 xl:gap-[40px]">
+          <div className="flex flex-col gap-[20px] text-white xl:gap-[8px] xl:capitalize">
+            <h2 className="text-[30px] leading-[1.23] font-bold md:text-[48px] xl:min-w-[633px] xl:leading-[1.5] xl:font-semibold xl:whitespace-nowrap">{title}</h2>
+            <p className="text-[16px] leading-[1.56] capitalize text-[#e5e7eb] md:text-[18px] xl:text-white">
+              Download PayyMe to send money, request a payment or pay a bill.
+            </p>
           </div>
-          <StoreButtons googlePlay={googlePlay} appStore={appStore} />
+          <StoreButtons
+            googlePlay={googlePlay}
+            appStore={appStore}
+            className="gap-[24px] xl:gap-[7px]"
+            buttonClassName="h-[42.3px] w-[148px] xl:h-[50px] xl:w-[175px]"
+          />
         </div>
 
+        <MobilePhones />
+
         <div className="hidden xl:block">
-          <Phone src={phone6} x={1094.2} y={270.4} w={309.401} h={391.493} angle={-8.92} />
-          <Shadow x={1102.2} y={273} angle={18.11} />
-          <Phone src={phone7} x={955.5} y={273.5} w={299.812} h={379.359} angle={-5.21} />
-          <Shadow x={999.8} y={267.6} angle={27.89} />
-          <Phone src={phone5} x={799.5} y={276.2} w={305.06} h={386} angle={-3.73} />
+          <PhoneFan />
         </div>
       </div>
     </section>
