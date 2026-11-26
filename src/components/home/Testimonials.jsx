@@ -29,66 +29,78 @@ const RINGS = [
   { src: ringB, pos: 'left-[calc(50%-341.78px)] top-[calc(50%-21.22px)]' },
 ]
 
-const SMALL_AVATARS = [
-  { src: avatar2, pos: 'left-[calc(50%-261.5px)] top-[calc(50%-110.5px)]' },
-  { src: avatar3, pos: 'left-[calc(50%-239.5px)] top-[calc(50%+115.5px)]' },
-  { src: avatar4, pos: 'left-[calc(50%-485.5px)] top-[calc(50%-110.5px)]' },
-  { src: avatar5, pos: 'left-[calc(50%-471.5px)] top-[calc(50%+97.5px)]' },
+const AVATARS = [avatarMain, avatar2, avatar3, avatar4, avatar5]
+
+// Spots around the rings, centre first, then clockwise from top-right. On each
+// turn every photo glides to the next spot and a new face lands in the centre.
+const SPOTS = [
+  { x: -363.08, y: 6.2, size: 142.835 },
+  { x: -261.5, y: -110.5, size: 70 },
+  { x: -239.5, y: 115.5, size: 70 },
+  { x: -471.5, y: 97.5, size: 70 },
+  { x: -485.5, y: -110.5, size: 70 },
 ]
 
-function AvatarCluster() {
+// The cluster is drawn on a stage the size of the desktop card. On desktop the
+// stage covers the card; on smaller screens it is shrunk around the cluster's
+// centre (238.5, 244.5) and shown on its own above the quote.
+function AvatarCluster({ turn }) {
   return (
-    <div className="hidden xl:block">
-      <div className="absolute left-[calc(50%-363.02px)] top-[calc(50%+28.62px)] h-[55.759px] w-[89.069px] -translate-x-1/2 -translate-y-1/2">
-        <div className="absolute inset-[-141.72%_-88.72%]">
-          <img alt="" src={glow2} className="block size-full max-w-none" />
-        </div>
-      </div>
-      <div className="absolute left-[calc(50%-353.96px)] top-[calc(50%+0.38px)] h-[55.759px] w-[86.897px] -translate-x-1/2 -translate-y-1/2">
-        <div className="absolute inset-[-141.72%_-90.94%]">
-          <img alt="" src={glow1} className="block size-full max-w-none" />
-        </div>
-      </div>
-
-      {RINGS.map((ring) => (
-        <div key={ring.pos} className={`absolute flex size-[434.573px] -translate-x-1/2 -translate-y-1/2 items-center justify-center ${ring.pos}`}>
-          <div className="flex-none -rotate-45">
-            <img alt="" src={ring.src} className="block h-[362.648px] w-[251.931px] max-w-none" />
+    <div className="pointer-events-none relative -mx-[24px] -mt-[8px] h-[300px] overflow-hidden xl:static xl:m-0 xl:h-auto xl:overflow-visible">
+      <div className="absolute left-1/2 top-1/2 h-[477px] w-[1203px] origin-[238.5px_244.5px] -translate-x-[238.5px] -translate-y-[244.5px] scale-[0.66] xl:left-0 xl:top-0 xl:translate-none xl:scale-100">
+        <div className="absolute left-[calc(50%-363.02px)] top-[calc(50%+28.62px)] h-[55.759px] w-[89.069px] -translate-x-1/2 -translate-y-1/2">
+          <div className="absolute inset-[-141.72%_-88.72%]">
+            <img alt="" src={glow2} className="block size-full max-w-none" />
           </div>
         </div>
-      ))}
-
-      <div className="absolute left-[calc(50%-363.08px)] top-[calc(50%+6.2px)] size-[142.835px] -translate-x-1/2 -translate-y-1/2">
-        <div className="absolute inset-[-0.63%]">
-          <img alt="" src={avatarMain} className="block size-full max-w-none" />
-        </div>
-      </div>
-      {SMALL_AVATARS.map((a) => (
-        <div key={a.pos} className={`absolute size-[70px] -translate-x-1/2 -translate-y-1/2 ${a.pos}`}>
-          <div className="absolute inset-[-1.29%]">
-            <img alt="" src={a.src} className="block size-full max-w-none" />
+        <div className="absolute left-[calc(50%-353.96px)] top-[calc(50%+0.38px)] h-[55.759px] w-[86.897px] -translate-x-1/2 -translate-y-1/2">
+          <div className="absolute inset-[-141.72%_-90.94%]">
+            <img alt="" src={glow1} className="block size-full max-w-none" />
           </div>
         </div>
-      ))}
-      <img
-        alt=""
-        src={quoteBadge}
-        className="absolute left-[calc(50%-292.52px)] top-[calc(50%+6.58px)] size-[53.375px] -translate-x-1/2 -translate-y-1/2"
-      />
-      <img
-        alt=""
-        src={quoteMark}
-        className="absolute left-[calc(50%-292.51px)] top-[calc(50%+5.45px)] h-[18.042px] w-[23.305px] -translate-x-1/2 -translate-y-1/2"
-      />
+  
+        {RINGS.map((ring) => (
+          <div key={ring.pos} className={`absolute flex size-[434.573px] -translate-x-1/2 -translate-y-1/2 items-center justify-center ${ring.pos}`}>
+            <div className="flex-none -rotate-45">
+              <img alt="" src={ring.src} className="block h-[362.648px] w-[251.931px] max-w-none" />
+            </div>
+          </div>
+        ))}
+  
+        {AVATARS.map((src, i) => {
+          const spot = SPOTS[(i - turn + AVATARS.length * 100) % AVATARS.length]
+          const centre = spot === SPOTS[0]
+          return (
+            <div
+              key={src}
+              className={`absolute -translate-x-1/2 -translate-y-1/2 transition-all duration-[900ms] ease-in-out motion-reduce:transition-none ${centre ? 'z-10' : 'z-0'}`}
+              style={{ left: `calc(50% + ${spot.x}px)`, top: `calc(50% + ${spot.y}px)`, width: spot.size, height: spot.size }}
+            >
+              <img alt="" src={src} className="block size-full max-w-none" />
+            </div>
+          )
+        })}
+        <img
+          alt=""
+          src={quoteBadge}
+          className="absolute z-20 left-[calc(50%-292.52px)] top-[calc(50%+6.58px)] size-[53.375px] -translate-x-1/2 -translate-y-1/2"
+        />
+        <img
+          alt=""
+          src={quoteMark}
+          className="absolute z-20 left-[calc(50%-292.51px)] top-[calc(50%+5.45px)] h-[18.042px] w-[23.305px] -translate-x-1/2 -translate-y-1/2"
+        />
+      </div>
     </div>
   )
 }
 
 export default function Testimonials() {
-  const [index, setIndex] = useState(0)
-  const t = TESTIMONIALS[index]
-  const step = (dir) => setIndex((i) => (i + dir + TESTIMONIALS.length) % TESTIMONIALS.length)
-  const auto = useAutoAdvance(() => step(1), 6000)
+  // One turn per photo; quotes cycle alongside as more are added to TESTIMONIALS.
+  const [turn, setTurn] = useState(0)
+  const t = TESTIMONIALS[turn % TESTIMONIALS.length]
+  const step = (dir) => setTurn((i) => (i + dir + AVATARS.length) % AVATARS.length)
+  const auto = useAutoAdvance(() => step(1), 3500)
 
   return (
     <section id="reviews" className="mx-auto flex w-full max-w-[1203px] flex-col items-center gap-[8px] px-[16px] xl:px-0">
@@ -101,7 +113,7 @@ export default function Testimonials() {
 
       <div {...auto} className="relative w-full rounded-[24px] border border-white/15 bg-white/[0.02] p-[24px] xl:h-[477.007px] xl:rounded-none xl:border-0 xl:bg-transparent xl:p-0">
         <img alt="" src={cardOutline} className="absolute left-[7px] top-[18px] hidden h-[443px] w-[1196px] max-w-none xl:block" />
-        <AvatarCluster />
+        <AvatarCluster turn={turn} />
 
         <div className="relative flex flex-col gap-[32px] xl:absolute xl:left-[446px] xl:top-[96px] xl:gap-[86px]">
           <p className="text-[20px] leading-[1.5] text-[#fffffe] md:text-[28px] xl:w-[712px]">{t.quote}</p>

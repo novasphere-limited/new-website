@@ -105,7 +105,7 @@ export default function FeatureCarousel() {
   return (
     <section id="features" className="relative mx-auto w-full max-w-[1440px] overflow-hidden md:h-[840px]">
       <h2 className="mx-[16px] max-w-[757px] text-[32px] leading-[1.25] font-semibold text-white md:mx-0 md:ml-[117px] md:text-[48px] md:leading-[60px]">
-        Everything you need to pay , Get <span className="text-brand">Paid</span> and <span className="text-brand">Get Paid.</span>
+        Everything you need to <span className="text-brand">Pay</span> and <span className="text-brand">Get Paid.</span>
       </h2>
 
       <div

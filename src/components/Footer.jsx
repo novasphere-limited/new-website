@@ -32,8 +32,9 @@ export default function Footer() {
     <footer className="mx-auto flex w-full max-w-[1432px] flex-col items-center gap-[40px] px-[16px]">
       <div className="flex w-full flex-col items-center gap-[64px] lg:gap-[96px]">
         <img alt="" src={footerLine} className="h-px w-full" />
-        <div className="flex flex-wrap items-start justify-center gap-x-[45px] gap-y-[32px]">
-          <div className="flex flex-col gap-[16px]">
+        {/* Phones: two link columns side by side, brand and newsletter full width. */}
+        <div className="grid w-full grid-cols-2 gap-x-[24px] gap-y-[40px] sm:grid-cols-4 lg:flex lg:w-auto lg:flex-wrap lg:items-start lg:justify-center lg:gap-x-[45px] lg:gap-y-[32px]">
+          <div className="col-span-2 flex flex-col gap-[16px] sm:col-span-4">
             <Link to="/" aria-label="PayyMe home">
               <Logo />
             </Link>
@@ -54,10 +55,10 @@ export default function Footer() {
 
           {FOOTER_COLUMNS.map((col) => (
             <div key={col.title} className="flex min-w-[64px] flex-col gap-[16px] capitalize text-muted">
-              <p className="text-[20px] leading-[1.5] font-semibold whitespace-nowrap">{col.title}</p>
+              <p className="text-[20px] leading-[1.5] font-semibold lg:whitespace-nowrap">{col.title}</p>
               <div className="flex flex-col gap-[16px] text-[16px] leading-[26px]">
                 {col.links.map((link) => (
-                  <Link key={link.label} to={link.to} className="whitespace-nowrap hover:text-white">
+                  <Link key={link.label} to={link.to} className="hover:text-white lg:whitespace-nowrap">
                     {link.label}
                   </Link>
                 ))}
@@ -65,14 +66,14 @@ export default function Footer() {
             </div>
           ))}
 
-          <div className="flex flex-col gap-[29px]">
+          <div className="col-span-2 flex flex-col gap-[29px] sm:col-span-4">
             <div className="flex w-[166px] flex-col gap-[16px] capitalize text-muted">
               <p className="text-[20px] leading-[1.5] font-semibold">Newsletter</p>
               <p className="text-[16px] leading-[26px]">{subscribed ? 'Thanks for subscribing!' : 'Stay up to date'}</p>
             </div>
             <form onSubmit={subscribe} className="rounded-full border border-[#c9c7c7] p-[2px]">
-              <div className="flex items-center gap-[16px] sm:gap-[32px]">
-                <label className="flex items-center gap-[8px] pl-[12px]">
+              <div className="flex items-center justify-between gap-[16px] sm:gap-[32px]">
+                <label className="flex min-w-0 flex-1 items-center gap-[8px] pl-[12px] lg:flex-none">
                   <span className="relative block size-[24px] shrink-0 overflow-hidden">
                     <span className="absolute inset-[16.67%_8.33%]">
                       <span className="absolute inset-[-6.25%_-5%]">
@@ -87,7 +88,7 @@ export default function Footer() {
                     onChange={(e) => setEmail(e.target.value)}
                     placeholder="Enter your email"
                     aria-label="Email address"
-                    className="w-[150px] bg-transparent text-[18px] text-white outline-none placeholder:text-[#ababab]"
+                    className="w-full min-w-0 bg-transparent text-[16px] sm:text-[18px] lg:w-[150px] text-white outline-none placeholder:text-[#ababab]"
                   />
                 </label>
                 <button
@@ -102,11 +103,11 @@ export default function Footer() {
         </div>
       </div>
 
-      <p className="max-w-[1090px] text-center text-[16px] leading-[1.5] text-[#ccc]">
+      <p className="max-w-[1090px] text-[14px] leading-[1.6] text-[#ccc] md:text-center md:text-[16px] md:leading-[1.5]">
         PayyMe is a fintech company and is not a bank or an NDIC-insured bank. Banking and related financial services are provided through our
         partners, who are licensed Payment Solution Service Providers (PSSPs) and work with licensed banking institutions to provide banking services.
       </p>
-      <div className="flex h-[104px] w-full max-w-[1090px] items-center justify-center">
+      <div className="flex h-[72px] w-full max-w-[1090px] items-center md:h-[104px] md:justify-center">
         <p className="text-[14px] leading-[26px] capitalize text-muted">© 2026 PayyMe. All rights reserved.</p>
       </div>
     </footer>
