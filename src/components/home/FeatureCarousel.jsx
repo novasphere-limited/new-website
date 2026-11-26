@@ -8,16 +8,27 @@ import splitBg from '../../assets/home/card-split-bg.webp'
 import requestBg from '../../assets/home/card-request-bg.webp'
 import requestPhoto from '../../assets/home/card-request-photo.webp'
 import invoiceBg from '../../assets/home/card-invoice-bg.webp'
+import escrowMobile from '../../assets/home/card-escrow-mobile.webp'
+import splitMobile from '../../assets/home/card-split-mobile.webp'
+import requestMobile from '../../assets/home/card-request-mobile.webp'
+import invoiceMobile from '../../assets/home/card-invoice-mobile.webp'
 
 const CARD = 'relative h-[365px] w-[min(321px,82vw)] shrink-0 snap-start overflow-hidden rounded-[12px] md:h-[560px] md:w-[800px]'
 const LABEL = 'absolute left-[6%] top-[26px] -translate-y-1/2 text-[13px] leading-[1.5] uppercase whitespace-nowrap text-white md:top-[62px] md:text-[18.917px]'
 const BODY = 'absolute bottom-[8.57%] left-[6%] right-[9%] text-[17px] leading-[1.5] font-medium text-white md:text-[32px]'
 
+// Phones get the mobile artwork from the design as one picture; the desktop
+// layers are laid out for the wide card and would squash in the narrow one.
+function MobileArt({ src }) {
+  return <img alt="" src={src} className="pointer-events-none absolute inset-0 size-full rounded-[12px] object-cover md:hidden" />
+}
+
 function EscrowCard() {
   return (
     <div className={CARD}>
-      <img alt="" src={escrowBg} className="pointer-events-none absolute inset-0 size-full max-w-none rounded-[12px] object-cover" />
-      <div className="absolute inset-[0_6.75%_0_56.5%] overflow-hidden">
+      <MobileArt src={escrowMobile} />
+      <img alt="" src={escrowBg} className="pointer-events-none absolute hidden md:block inset-0 size-full max-w-none rounded-[12px] object-cover" />
+      <div className="absolute inset-[0_6.75%_0_56.5%] hidden overflow-hidden md:block">
         <img alt="" src={escrowObject} className="absolute left-0 top-[2.97%] h-[94.06%] w-full max-w-none" />
       </div>
       <div className="absolute inset-0 opacity-30" style={{ backgroundImage: 'linear-gradient(54.14deg, rgb(41, 7, 75) 84.82%, rgba(41, 7, 75, 0) 100.85%)' }} />
@@ -30,8 +41,9 @@ function EscrowCard() {
 function SplitCard() {
   return (
     <div className={CARD}>
-      <img alt="" src={splitBg} className="pointer-events-none absolute inset-0 size-full max-w-none rounded-[12px] object-cover" />
-      <div className="absolute inset-0 opacity-30" style={{ backgroundImage: 'linear-gradient(53.95deg, rgb(41, 7, 75) 35.814%, rgba(41, 7, 75, 0) 70.861%)' }} />
+      <MobileArt src={splitMobile} />
+      <img alt="" src={splitBg} className="pointer-events-none absolute hidden md:block inset-0 size-full max-w-none rounded-[12px] object-cover" />
+      <div className="absolute inset-0 hidden opacity-30 md:block" style={{ backgroundImage: 'linear-gradient(53.95deg, rgb(41, 7, 75) 35.814%, rgba(41, 7, 75, 0) 70.861%)' }} />
       <p className={BODY}>Split a bill with family or friends and pay your share.</p>
       <p className={LABEL}>Split a Bill</p>
     </div>
@@ -41,9 +53,10 @@ function SplitCard() {
 function RequestCard() {
   return (
     <div className={CARD}>
-      <img alt="" src={requestBg} className="pointer-events-none absolute inset-0 size-full max-w-none rounded-[12px] object-cover" />
+      <MobileArt src={requestMobile} />
+      <img alt="" src={requestBg} className="pointer-events-none absolute hidden md:block inset-0 size-full max-w-none rounded-[12px] object-cover" />
       {/* The photo is stored portrait and rotated into the landscape card, as in the design. */}
-      <div className="absolute left-1/2 top-1/2 h-[800px] w-[560px] -translate-x-1/2 -translate-y-1/2 rotate-90 overflow-hidden">
+      <div className="absolute left-1/2 top-1/2 h-[800px] w-[560px] -translate-x-1/2 -translate-y-1/2 rotate-90 overflow-hidden max-md:hidden">
         <img alt="" src={requestPhoto} className="absolute left-[-33.35%] top-[-0.31%] h-[100.62%] w-[214.26%] max-w-none" />
       </div>
       <div
@@ -59,11 +72,12 @@ function RequestCard() {
 function InvoiceCard() {
   return (
     <div className={CARD}>
-      <div className="pointer-events-none absolute inset-0 overflow-hidden rounded-[12px]">
+      <MobileArt src={invoiceMobile} />
+      <div className="pointer-events-none absolute inset-0 hidden overflow-hidden rounded-[12px] md:block">
         <img alt="" src={invoiceBg} className="absolute left-[-3.03%] top-[-5.71%] h-[105.71%] w-[106.06%] max-w-none" />
       </div>
       <div
-        className="absolute left-[calc(50%+1px)] top-1/2 h-[592px] w-[814px] -translate-x-1/2 -translate-y-1/2 opacity-30"
+        className="absolute left-[calc(50%+1px)] top-1/2 h-[592px] w-[814px] -translate-x-1/2 -translate-y-1/2 opacity-30 max-md:hidden"
         style={{ backgroundImage: 'linear-gradient(54.99deg, rgb(41, 7, 75) 35.814%, rgba(41, 7, 75, 0) 70.861%)' }}
       />
       <p className={BODY}>Create polished invoices and get paid faster by your clients.</p>
