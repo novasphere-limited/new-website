@@ -2,6 +2,7 @@ import { useState } from 'react'
 import { Link } from 'react-router-dom'
 import Logo from './Logo.jsx'
 import footerLine from '../assets/home/footer-line.svg'
+import arrowDown from '../assets/home/arrow-down.svg'
 import mailIcon from '../assets/home/icon-mail.svg'
 import facebook from '../assets/home/social-facebook.svg'
 import twitter from '../assets/home/social-twitter.svg'
@@ -20,6 +21,7 @@ const SOCIALS = [
 export default function Footer() {
   const [email, setEmail] = useState('')
   const [subscribed, setSubscribed] = useState(false)
+  const [openColumn, setOpenColumn] = useState(null)
 
   const subscribe = (e) => {
     e.preventDefault()
@@ -32,9 +34,9 @@ export default function Footer() {
     <footer className="mx-auto flex w-full max-w-[1432px] flex-col items-center gap-[40px] px-[16px]">
       <div className="flex w-full flex-col items-center gap-[64px] lg:gap-[96px]">
         <img alt="" src={footerLine} className="h-px w-full" />
-        {/* Phones: two link columns side by side, brand and newsletter full width. */}
-        <div className="grid w-full grid-cols-2 gap-x-[24px] gap-y-[40px] sm:grid-cols-4 lg:flex lg:w-auto lg:flex-wrap lg:items-start lg:justify-center lg:gap-x-[45px] lg:gap-y-[32px]">
-          <div className="col-span-2 flex flex-col gap-[16px] sm:col-span-4">
+        {/* Phones: one column, with each link group a dropdown under the logo. */}
+        <div className="flex w-full flex-col lg:w-auto lg:flex-row lg:flex-wrap lg:items-start lg:justify-center lg:gap-x-[45px] lg:gap-y-[32px]">
+          <div className="mb-[24px] flex flex-col gap-[16px] lg:mb-0">
             <Link to="/" aria-label="PayyMe home">
               <Logo />
             </Link>
@@ -53,20 +55,32 @@ export default function Footer() {
             </div>
           </div>
 
-          {FOOTER_COLUMNS.map((col) => (
-            <div key={col.title} className="flex min-w-[64px] flex-col gap-[16px] capitalize text-muted">
-              <p className="text-[20px] leading-[1.5] font-semibold lg:whitespace-nowrap">{col.title}</p>
-              <div className="flex flex-col gap-[16px] text-[16px] leading-[26px]">
-                {col.links.map((link) => (
-                  <Link key={link.label} to={link.to} className="hover:text-white lg:whitespace-nowrap">
-                    {link.label}
-                  </Link>
-                ))}
+          {FOOTER_COLUMNS.map((col) => {
+            const open = openColumn === col.title
+            return (
+              <div key={col.title} className="flex min-w-[64px] flex-col capitalize text-muted max-lg:border-b max-lg:border-white/10 lg:gap-[16px]">
+                <p className="hidden text-[20px] leading-[1.5] font-semibold whitespace-nowrap lg:block">{col.title}</p>
+                <button
+                  type="button"
+                  onClick={() => setOpenColumn(open ? null : col.title)}
+                  aria-expanded={open}
+                  className="flex cursor-pointer items-center justify-between py-[16px] text-left capitalize text-[18px] leading-[1.5] font-semibold lg:hidden"
+                >
+                  {col.title}
+                  <img alt="" src={arrowDown} className={`size-[22px] transition-transform duration-200 ${open ? 'rotate-180' : ''}`} />
+                </button>
+                <div className={`flex-col gap-[16px] text-[16px] leading-[26px] max-lg:pb-[20px] max-lg:pl-[4px] lg:flex ${open ? 'flex' : 'hidden'}`}>
+                  {col.links.map((link) => (
+                    <Link key={link.label} to={link.to} className="hover:text-white lg:whitespace-nowrap">
+                      {link.label}
+                    </Link>
+                  ))}
+                </div>
               </div>
-            </div>
-          ))}
+            )
+          })}
 
-          <div className="col-span-2 flex flex-col gap-[29px] sm:col-span-4">
+          <div className="mt-[40px] flex flex-col gap-[29px] lg:mt-0">
             <div className="flex w-[166px] flex-col gap-[16px] capitalize text-muted">
               <p className="text-[20px] leading-[1.5] font-semibold">Newsletter</p>
               <p className="text-[16px] leading-[26px]">{subscribed ? 'Thanks for subscribing!' : 'Stay up to date'}</p>
