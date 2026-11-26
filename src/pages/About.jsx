@@ -1,4 +1,6 @@
+import { useRef, useState } from 'react'
 import PageShell from '../components/PageShell.jsx'
+import useAutoAdvance, { scrollTrackForward } from '../hooks/useAutoAdvance.js'
 import story1 from '../assets/about/story-1.png'
 import story2 from '../assets/about/story-2.png'
 import story3 from '../assets/about/story-3.png'
@@ -21,6 +23,42 @@ const VALUES = [
   { icon: '⚡', title: 'Speed & Reliability', body: 'Payments should land in seconds, every time. We obsess over uptime and latency so you never have to.', light: true },
   { icon: '🌍', title: 'Built for Africa', body: 'Designed from the ground up for African economies, currencies, and cultural contexts. Not adapted — native.', light: false },
 ]
+
+const STORY_PHOTOS = [story1, story2, story3, story4]
+
+// Phones and tablets: the story photos one at a time, full width, sliding on their own.
+function StorySlider() {
+  const track = useRef(null)
+  const [active, setActive] = useState(0)
+  const auto = useAutoAdvance(() => scrollTrackForward(track.current, track.current?.clientWidth ?? 0), 4000)
+
+  const onScroll = () => {
+    const el = track.current
+    if (el) setActive(Math.round(el.scrollLeft / el.clientWidth))
+  }
+  const goTo = (i) => track.current?.scrollTo({ left: i * track.current.clientWidth, behavior: 'smooth' })
+
+  return (
+    <div className="lg:hidden" {...auto}>
+      <div ref={track} onScroll={onScroll} className="no-scrollbar flex snap-x snap-mandatory overflow-x-auto rounded-[16px]">
+        {STORY_PHOTOS.map((src) => (
+          <img key={src} alt="" src={src} className="h-[280px] w-full shrink-0 snap-start object-cover sm:h-[380px]" />
+        ))}
+      </div>
+      <div className="mt-[14px] flex justify-center gap-[8px]">
+        {STORY_PHOTOS.map((src, i) => (
+          <button
+            key={src}
+            type="button"
+            aria-label={`Show photo ${i + 1}`}
+            onClick={() => goTo(i)}
+            className={`h-[8px] cursor-pointer rounded-full transition-all ${i === active ? 'w-[24px] bg-brand' : 'w-[8px] bg-white/30'}`}
+          />
+        ))}
+      </div>
+    </div>
+  )
+}
 
 function Photo({ src, className, imgClassName = 'absolute inset-0 size-full object-cover' }) {
   return (
@@ -52,7 +90,8 @@ export default function About() {
         </div>
 
         <section className="mt-[40px] flex flex-col gap-[24px] md:mt-[56px] lg:flex-row">
-          <div className="flex flex-col gap-[24px] lg:w-[587.975px] lg:shrink-0">
+          <StorySlider />
+          <div className="hidden flex-col gap-[24px] lg:flex lg:w-[587.975px] lg:shrink-0">
             <div className="flex gap-[19px]">
               <Photo src={story1} className="h-[193.837px] flex-1 rounded-[15.433px]" />
               <Photo src={story2} className="h-[193.837px] flex-1 rounded-[15.433px]" />
