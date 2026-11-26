@@ -10,7 +10,7 @@ import referIcon from '../assets/nav/refer.svg'
 import journalIcon from '../assets/nav/journal.svg'
 
 // Store listings are not live yet; replace these with the published app URLs.
-export const GOOGLE_PLAY_URL = 'https://play.google.com/store'
+export const GOOGLE_PLAY_URL = 'https://play.google.com/store/apps/details?id=com.payyme.app'
 export const APP_STORE_URL = 'https://www.apple.com/app-store/'
 
 export const SUPPORT_EMAIL = 'support@payymenow.com'

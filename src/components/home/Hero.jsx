@@ -59,7 +59,7 @@ export default function Hero() {
               Get More Control over payments with <span className="text-brand-500">PayyMe</span>
             </h1>
             <p className="max-w-[687px] text-[16px] leading-[1.5] capitalize text-gray-200 md:text-[18px]">
-              Pay, Send and receive money,&nbsp; Request and Approve, pay bills or hold funds in escrow until the agreed release conditions are met.
+              Pay, Send and receive money,&nbsp; Request and Approve, pay bills or Transact with Escrow.
             </p>
           </div>
           <StoreButtons googlePlay={googlePlay} appStore={appStore} />
