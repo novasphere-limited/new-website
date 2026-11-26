@@ -4,7 +4,7 @@ import heroPhone from '../assets/products/hero-phone.png'
 import chipA from '../assets/products/chip-a.png'
 import chipB from '../assets/products/chip-b.png'
 import chipEscrow from '../assets/products/chip-escrow.png'
-import ecosystem from '../assets/products/ecosystem.png'
+import logo from '../assets/home/logo.png'
 import walletMockup from '../assets/products/wallet-mockup.png'
 import walletCheck from '../assets/products/wallet-check.svg'
 import moneySilver from '../assets/products/money-phone-silver.png'
@@ -112,18 +112,90 @@ function Hero() {
   )
 }
 
+// Feature icons drawn as strokes so they stay sharp at any size.
+const ORBIT_ICONS = {
+  Wallet: 'M19 7V5a2 2 0 0 0-2-2H5a2 2 0 0 0 0 4h14a1 1 0 0 1 1 1v4h-3a2 2 0 0 0 0 4h3a1 1 0 0 0 1-1v-2M3 5v14a2 2 0 0 0 2 2h14a1 1 0 0 0 1-1v-4',
+  Transfers: 'M7 17 17 7M8 7h9v9M4 21h16',
+  Requests: 'M17 7 7 17M16 17H7V8M4 3h16',
+  Escrow: 'M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10zM9.5 11h5v4h-5zM10.5 11V9.5a1.5 1.5 0 0 1 3 0V11',
+  Bills: 'M4 2v20l2-1 2 1 2-1 2 1 2-1 2 1 2-1 2 1V2l-2 1-2-1-2 1-2-1-2 1-2-1-2 1zM8 8h8M8 12h8M8 16h5',
+  Teams: 'M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2M9 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM22 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75',
+  Analytics: 'M3 3v18h18M7 15l4-4 3 3 5-6',
+  Disputes: 'M12 3v18M7 21h10M5 7h14M5 7l-3 7a3 3 0 0 0 6 0zM19 7l-3 7a3 3 0 0 0 6 0z',
+}
+
+// Clockwise from the top, as in the design.
+const ORBIT = ['Wallet', 'Transfers', 'Requests', 'Escrow', 'Bills', 'Teams', 'Analytics', 'Disputes'].map((label, i) => ({
+  label,
+  angle: -90 + i * 45,
+}))
+
+const ORBIT_RADIUS = 40 // % of the square
+
+// The features slowly circle the PayyMe mark; each card turns back against the
+// orbit so its icon and label stay upright.
+function EcosystemOrbit() {
+  const spin = 'motion-safe:animate-[orbit_60s_linear_infinite]'
+  const counter = 'motion-safe:animate-[orbit-reverse_60s_linear_infinite]'
+  return (
+    <div
+      role="img"
+      aria-label="Wallet, transfers, requests, escrow, bills, teams, analytics and disputes around PayyMe"
+      className="relative mx-auto aspect-square w-full max-w-[547px] shrink-0 lg:mx-0"
+    >
+      <div className="absolute inset-[10%] rounded-full border-[1.5px] border-[#dcf1e7]" />
+      <div className={`absolute inset-0 ${spin}`}>
+        {ORBIT.map(({ label, angle }) => (
+          <div
+            key={`spoke-${label}`}
+            className="absolute left-1/2 top-1/2 h-0 origin-left border-t-[1.5px] border-dashed border-[#cdebdc]"
+            style={{ width: `${ORBIT_RADIUS}%`, transform: `rotate(${angle}deg)` }}
+          />
+        ))}
+        {ORBIT.map(({ label, angle }) => {
+          const rad = (angle * Math.PI) / 180
+          return (
+            <div
+              key={label}
+              className="absolute w-[11%] -translate-x-1/2 -translate-y-1/2"
+              style={{ left: `${50 + ORBIT_RADIUS * Math.cos(rad)}%`, top: `${50 + ORBIT_RADIUS * Math.sin(rad)}%` }}
+            >
+              <div className={`relative flex flex-col items-center ${counter}`}>
+                <span className="flex aspect-square w-full items-center justify-center rounded-[22%] border border-[#eef1ef] bg-white shadow-[0_6px_16px_rgba(7,7,14,0.08)]">
+                  <svg viewBox="0 0 24 24" className="w-[48%] text-brand-600" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
+                    <path d={ORBIT_ICONS[label]} />
+                  </svg>
+                </span>
+                <span className="absolute top-full mt-[6px] text-[10px] font-semibold whitespace-nowrap text-[#6b6b70] sm:text-[13px] lg:text-[15px]">{label}</span>
+              </div>
+            </div>
+          )
+        })}
+      </div>
+      <div className="absolute left-1/2 top-1/2 aspect-square w-[20%] -translate-x-1/2 -translate-y-1/2">
+        <span className="absolute inset-0 rounded-full bg-brand-600/30 motion-safe:animate-[hub-pulse_2.4s_ease-out_infinite]" />
+        <span className="relative flex size-full items-center justify-center rounded-full bg-[radial-gradient(circle_at_50%_40%,#123a2b,#07140f_70%)] shadow-[0_12px_30px_rgba(7,7,14,0.25)]">
+          <span className="relative block aspect-[37/32] w-[44%] overflow-hidden">
+            <img alt="" src={logo} className="absolute left-[-15.58%] top-[-83.91%] h-[276.93%] w-[263.15%] max-w-none" />
+          </span>
+        </span>
+      </div>
+    </div>
+  )
+}
+
 function Ecosystem() {
   return (
-    <section className="bg-white">
+    <section className="overflow-hidden bg-white">
       <div className="mx-auto flex max-w-[1437px] flex-col items-center gap-[41px] px-[16px] py-[48px] lg:flex-row lg:justify-center xl:py-[72px]">
-        <div className="flex max-w-[571px] flex-col">
+        <div className="flex max-w-[571px] flex-col items-center text-center lg:items-start lg:text-left">
           <Eyebrow>What you can do with payyme</Eyebrow>
           <h2 className="pt-[16px] text-[34px] leading-[1.36] font-black text-[#07070e] md:text-[48px]">
             Manage payments from <span className="text-brand-600">request</span> to <span className="text-brand-600">receipt</span>
           </h2>
           <p className="mt-[16px] text-[16px] leading-[1.5] text-[rgba(7,7,14,0.5)]">Track transfers, manage requests and review disputes from your account.</p>
         </div>
-        <img alt="Wallet, transfers, requests, escrow, bills, teams, analytics and disputes around PayyMe" src={ecosystem} className="h-auto w-full max-w-[547px]" />
+        <EcosystemOrbit />
       </div>
     </section>
   )
