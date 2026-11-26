@@ -32,3 +32,10 @@ body {
 .no-scrollbar::-webkit-scrollbar {
   display: none;
 }
+
+/* Room for the floating bottom bar on phones and tablets. */
+@media (max-width: 1023px) {
+  body {
+    padding-bottom: 104px;
+  }
+}

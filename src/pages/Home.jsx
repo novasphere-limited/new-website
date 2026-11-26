@@ -52,7 +52,7 @@ export default function Home() {
     <div className="relative overflow-hidden bg-page">
       <Backdrop />
       <div className="relative">
-        <div className="px-[16px] pt-[24px] xl:px-[120px]">
+        <div className="px-[16px] lg:pt-[24px] xl:px-[120px]">
           <Navbar />
         </div>
         <Hero />

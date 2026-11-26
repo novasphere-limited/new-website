@@ -1,4 +1,5 @@
 import { useState } from 'react'
+import { Link } from 'react-router-dom'
 import Logo from './Logo.jsx'
 import footerLine from '../assets/home/footer-line.svg'
 import mailIcon from '../assets/home/icon-mail.svg'
@@ -33,7 +34,9 @@ export default function Footer() {
         <img alt="" src={footerLine} className="h-px w-full" />
         <div className="flex flex-wrap items-start justify-center gap-x-[45px] gap-y-[32px]">
           <div className="flex flex-col gap-[16px]">
-            <Logo />
+            <Link to="/" aria-label="PayyMe home">
+              <Logo />
+            </Link>
             <div className="flex items-center gap-[8px]">
               <img alt="" src={mailIcon} className="size-[24px]" />
               <a href={`mailto:${SUPPORT_EMAIL}`} className="text-[16px] leading-[26px] capitalize text-muted underline">
@@ -54,9 +57,9 @@ export default function Footer() {
               <p className="text-[20px] leading-[1.5] font-semibold whitespace-nowrap">{col.title}</p>
               <div className="flex flex-col gap-[16px] text-[16px] leading-[26px]">
                 {col.links.map((link) => (
-                  <a key={link.label} href={link.href} className="whitespace-nowrap hover:text-white">
+                  <Link key={link.label} to={link.to} className="whitespace-nowrap hover:text-white">
                     {link.label}
-                  </a>
+                  </Link>
                 ))}
               </div>
             </div>

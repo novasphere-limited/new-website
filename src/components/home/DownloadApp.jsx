@@ -46,9 +46,9 @@ function Star({ src, x, y, size, box, angle }) {
   )
 }
 
-export default function DownloadApp() {
+export default function DownloadApp({ title = 'Download the PayyMe app', id = 'download' }) {
   return (
-    <section id="download" className="mx-auto w-full max-w-[1202px] px-[16px] xl:px-0">
+    <section id={id} className="mx-auto w-full max-w-[1202px] px-[16px] xl:px-0">
       <div className="relative overflow-hidden rounded-[15px] border border-white/33 bg-[#1a1a1a] px-[24px] py-[56px] md:px-[48px] xl:h-[575px] xl:p-0">
         <div className="hidden xl:block">
           <Shadow x={889.3} y={292} angle={18.11} />
@@ -69,7 +69,7 @@ export default function DownloadApp() {
 
         <div className="relative flex flex-col gap-[40px] xl:absolute xl:left-[48px] xl:top-1/2 xl:-translate-y-1/2">
           <div className="flex flex-col gap-[8px] capitalize text-white">
-            <h2 className="text-[32px] leading-[1.5] font-semibold md:text-[48px] xl:min-w-[633px] xl:whitespace-nowrap">Download the PayyMe app</h2>
+            <h2 className="text-[32px] leading-[1.5] font-semibold md:text-[48px] xl:min-w-[633px] xl:whitespace-nowrap">{title}</h2>
             <p className="text-[16px] leading-[1.5] md:text-[18px]">Download PayyMe to send money, request a payment or pay a bill.</p>
           </div>
           <StoreButtons googlePlay={googlePlay} appStore={appStore} />
