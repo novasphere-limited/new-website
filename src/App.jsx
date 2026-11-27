@@ -40,7 +40,7 @@ export default function App() {
         <Route path="/about" element={<About />} />
         <Route path="/refer" element={<Refer />} />
         <Route path="/blog" element={<Blog />} />
-        <Route path="/blog/:slug" element={<BlogPost />} />
+        <Route path="/blog/:id" element={<BlogPost />} />
         <Route path="/careers" element={<Careers />} />
         <Route path="/careers/:ref" element={<CareerDetail />} />
         <Route path="/legal" element={<Legal />} />

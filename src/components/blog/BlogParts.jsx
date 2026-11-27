@@ -1,11 +1,11 @@
 import { useState } from 'react'
 import { Link } from 'react-router-dom'
-import { CATEGORY_STYLE } from '../../data/blog.js'
+import { styleFor } from '../../data/blog.js'
 
 export function CategoryTag({ category, className = '' }) {
   return (
     <span
-      className={`absolute left-[16px] top-[16px] rounded-full border-[0.8px] border-white/10 bg-black/50 px-[10px] py-[4px] text-[11px] leading-[16.5px] font-semibold tracking-[1.98px] uppercase backdrop-blur-[8px] ${CATEGORY_STYLE[category].text} ${className}`}
+      className={`absolute left-[16px] top-[16px] rounded-full border-[0.8px] border-white/10 bg-black/50 px-[10px] py-[4px] text-[11px] leading-[16.5px] font-semibold tracking-[1.98px] uppercase backdrop-blur-[8px] ${styleFor(category).text} ${className}`}
     >
       {category}
     </span>
@@ -14,7 +14,7 @@ export function CategoryTag({ category, className = '' }) {
 
 // The tinted glow, the category artwork and the tag, as every cover in the design.
 export function BlogCover({ article, className = '' }) {
-  const glow = CATEGORY_STYLE[article.category].glow
+  const glow = styleFor(article.category).glow
   return (
     <div className={`relative overflow-hidden rounded-[16px] border-[0.8px] border-white/8 bg-[#0d0d0d] ${className}`}>
       <div
@@ -41,7 +41,7 @@ export function BlogCard({ article }) {
         <h3 className="text-[20px] leading-[27.5px] font-semibold text-white group-hover:text-[#d3f8e2]">{article.title}</h3>
         <p className="line-clamp-2 h-[45.5px] text-[14px] leading-[22.75px] text-white/45">{article.excerpt}</p>
         <p className="text-[12px] leading-[16px] text-white/30">
-          {article.author} · {article.date} · {article.read}
+          {[article.author, article.date, article.read].filter(Boolean).join(' · ')}
         </p>
       </div>
     </Link>
@@ -57,7 +57,7 @@ export function AuthorMeta({ article, size = 'md' }) {
       <span className="flex flex-col">
         <span className={`leading-[20px] text-white/80 ${size === 'sm' ? 'text-[12px]' : 'text-[14px]'}`}>{article.author}</span>
         <span className="text-[12px] leading-[16px] text-white/35">
-          {article.date} · {article.read}
+          {[article.date, article.read].filter(Boolean).join(' · ')}
         </span>
       </span>
     </div>

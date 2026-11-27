@@ -17,6 +17,13 @@ export const CATEGORY_STYLE = {
   Company: { text: 'text-[#c4b5fd]', glow: '196,181,253' },
 }
 
+// Backend categories are free text: match case-insensitively, fall back to Product's look.
+export const styleFor = (category = '') =>
+  CATEGORY_STYLE[Object.keys(CATEGORY_STYLE).find((k) => k.toLowerCase() === String(category).toLowerCase())] ||
+  CATEGORY_STYLE.Product
+
+// Demo articles below are shown only when VITE_API_BASE_URL is not set.
+
 // Only "Escrow 2.0" has full article copy in the design. The others open on
 // their summary until the real articles are written.
 export const ARTICLES = [

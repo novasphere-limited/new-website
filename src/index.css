@@ -61,3 +61,86 @@ body {
     opacity: 0;
   }
 }
+
+/* Blog post body: HTML from the backend's rich-text editor. */
+.blog-content > * + * {
+  margin-top: 20px;
+}
+.blog-content > :first-child {
+  color: white;
+}
+.blog-content h1,
+.blog-content h2,
+.blog-content h3,
+.blog-content h4 {
+  margin-top: 40px;
+  color: white;
+  font-weight: 700;
+  line-height: 1.3;
+}
+.blog-content h1 { font-size: 32px; }
+.blog-content h2 { font-size: 28px; }
+.blog-content h3 { font-size: 22px; }
+.blog-content h4 { font-size: 18px; }
+.blog-content a {
+  color: #00d488;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.blog-content strong,
+.blog-content b {
+  color: white;
+  font-weight: 600;
+}
+.blog-content ul,
+.blog-content ol {
+  padding-left: 24px;
+}
+.blog-content ul { list-style: disc; }
+.blog-content ol { list-style: decimal; }
+.blog-content li + li {
+  margin-top: 8px;
+}
+.blog-content blockquote {
+  border-left: 3px solid var(--color-brand);
+  padding-left: 20px;
+  color: rgb(255 255 255 / 0.6);
+  font-style: italic;
+}
+.blog-content img,
+.blog-content video {
+  max-width: 100%;
+  height: auto;
+  border-radius: 16px;
+}
+.blog-content pre {
+  overflow-x: auto;
+  border-radius: 12px;
+  background: rgb(255 255 255 / 0.05);
+  padding: 16px;
+  font-size: 14px;
+}
+.blog-content code {
+  border-radius: 4px;
+  background: rgb(255 255 255 / 0.08);
+  padding: 2px 6px;
+  font-size: 0.9em;
+}
+.blog-content pre code {
+  background: none;
+  padding: 0;
+}
+.blog-content hr {
+  border-color: rgb(255 255 255 / 0.1);
+}
+.blog-content table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 15px;
+}
+.blog-content th,
+.blog-content td {
+  border: 1px solid rgb(255 255 255 / 0.1);
+  padding: 8px 12px;
+  text-align: left;
+}
