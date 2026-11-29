@@ -44,7 +44,7 @@ function HeroPhones() {
 export default function Hero() {
   return (
     <section className="relative mx-auto w-full max-w-[1440px] px-[16px] pb-[64px] xl:h-[725px] xl:px-0 xl:pb-0">
-      <div className="flex flex-col items-center gap-[48px] pt-[48px] xl:ml-[84px] xl:flex-row xl:gap-[4px] xl:pt-[90px]">
+      <div className="flex flex-col items-center gap-[48px] pt-[48px] xl:ml-[120px] xl:flex-row xl:gap-[4px] xl:pt-[90px]">
         <div className="flex w-full max-w-[709px] flex-col items-start gap-[32px]">
           <div className="flex flex-wrap items-center gap-[16px]">
             {TAGS.map((tag) => (

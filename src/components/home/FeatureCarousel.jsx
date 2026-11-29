@@ -125,7 +125,7 @@ export default function FeatureCarousel() {
 
   return (
     <section id="features" className="relative mx-auto w-full max-w-[1440px] overflow-hidden md:h-[840px]">
-      <h2 className="mx-[16px] max-w-[757px] text-[32px] leading-[1.25] font-semibold text-white md:mx-0 md:ml-[117px] md:text-[48px] md:leading-[60px]">
+      <h2 className="mx-[16px] max-w-[757px] text-[32px] leading-[1.25] font-semibold text-white md:mx-[24px] xl:mx-[120px] md:text-[48px] md:leading-[60px]">
         Everything you need to <span className="text-brand">Pay</span> and <span className="text-brand">Get Paid.</span>
       </h2>
 
@@ -133,7 +133,7 @@ export default function FeatureCarousel() {
         ref={trackRef}
         onScroll={updateEdges}
         {...auto}
-        className="no-scrollbar mt-[28px] flex snap-x snap-mandatory scroll-px-[16px] gap-[15px] overflow-x-auto px-[16px] md:mt-[60px] md:scroll-px-0 md:gap-[24px] md:px-0"
+        className="no-scrollbar mt-[28px] flex snap-x snap-mandatory scroll-px-[16px] gap-[15px] overflow-x-auto px-[16px] md:mt-[60px] md:scroll-px-[24px] md:gap-[24px] md:px-[24px] xl:scroll-px-[120px] xl:px-[120px]"
       >
         <EscrowCard />
         <SplitCard />

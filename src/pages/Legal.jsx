@@ -36,7 +36,14 @@ const TABS = {
     section: 'Privacy & Cookies',
     rows: [
       { title: 'Privacy policy', summary: 'How we collect, use and protect your data.' },
-      { title: 'Cookie policy', summary: 'How we use cookies on our website.' },
+      {
+        title: 'Cookie policy',
+        summary: 'How we use cookies on our website.',
+        body: [
+          'Cookies are small files a website stores in your browser. Essential cookies keep this site working, including the one that remembers your cookie choice for a year. They are always on.',
+          'Optional cookies, such as analytics that show us how the site is used, are only set if you choose "Accept all". You can change your choice at any time with "Cookie settings" at the bottom of every page.',
+        ],
+      },
     ],
   },
 }

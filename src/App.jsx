@@ -9,6 +9,7 @@ import BlogPost from './pages/BlogPost.jsx'
 import Careers from './pages/Careers.jsx'
 import CareerDetail from './pages/CareerDetail.jsx'
 import Legal from './pages/Legal.jsx'
+import CookieConsent from './components/CookieConsent.jsx'
 
 // Router links don't scroll on their own: a new page starts at the top, and a
 // link with a #section lands on that section once the page has rendered.
@@ -46,6 +47,7 @@ export default function App() {
         <Route path="/legal" element={<Legal />} />
         <Route path="*" element={<Home />} />
       </Routes>
+      <CookieConsent />
     </>
   )
 }

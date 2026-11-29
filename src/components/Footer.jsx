@@ -10,6 +10,7 @@ import linkedin from '../assets/home/social-linkedin.svg'
 import xLogo from '../assets/home/social-x.svg'
 import newsletterMail from '../assets/home/newsletter-mail.svg'
 import { FOOTER_COLUMNS, SUPPORT_EMAIL } from '../data/site.js'
+import { openCookieSettings } from '../lib/cookieConsent.js'
 
 const SOCIALS = [
   { label: 'Facebook', icon: facebook, href: '#' },
@@ -31,11 +32,11 @@ export default function Footer() {
   }
 
   return (
-    <footer className="mx-auto flex w-full max-w-[1432px] flex-col items-center gap-[40px] px-[16px]">
+    <footer className="mx-auto flex w-full max-w-[1232px] flex-col items-center gap-[40px] px-[16px]">
       <div className="flex w-full flex-col items-center gap-[64px] lg:gap-[96px]">
         <img alt="" src={footerLine} className="h-px w-full" />
         {/* Phones: one column, with each link group a dropdown under the logo. */}
-        <div className="flex w-full flex-col lg:w-auto lg:flex-row lg:flex-wrap lg:items-start lg:justify-center lg:gap-x-[45px] lg:gap-y-[32px]">
+        <div className="flex w-full flex-col lg:flex-row lg:flex-wrap lg:items-start lg:justify-center lg:gap-x-[45px] lg:gap-y-[32px] xl:flex-nowrap xl:justify-between xl:gap-x-[24px]">
           <div className="mb-[24px] flex flex-col gap-[16px] lg:mb-0">
             <Link to="/" aria-label="PayyMe home">
               <Logo />
@@ -64,12 +65,12 @@ export default function Footer() {
                   type="button"
                   onClick={() => setOpenColumn(open ? null : col.title)}
                   aria-expanded={open}
-                  className="flex cursor-pointer items-center justify-between px-[16px] py-[14px] text-left capitalize text-[18px] leading-[1.5] font-bold text-white lg:hidden"
+                  className="flex cursor-pointer items-center justify-between py-[14px] text-left capitalize text-[18px] leading-[1.5] font-bold text-white lg:hidden"
                 >
                   {col.title}
                   <img alt="" src={arrowDown} className={`size-[22px] transition-transform duration-200 ${open ? 'rotate-180' : ''}`} />
                 </button>
-                <div className={`flex-col gap-[16px] text-[16px] leading-[26px] max-lg:pb-[16px] max-lg:pl-[20px] lg:flex ${open ? 'flex' : 'hidden'}`}>
+                <div className={`flex-col gap-[16px] text-[16px] leading-[26px] max-lg:pb-[16px] lg:flex ${open ? 'flex' : 'hidden'}`}>
                   {col.links.map((link) => (
                     <Link key={link.label} to={link.to} className="hover:text-white lg:whitespace-nowrap">
                       {link.label}
@@ -121,8 +122,11 @@ export default function Footer() {
         PayyMe is a fintech company and is not a bank or an NDIC-insured bank. Banking and related financial services are provided through our
         partners, who are licensed Payment Solution Service Providers (PSSPs) and work with licensed banking institutions to provide banking services.
       </p>
-      <div className="flex h-[72px] w-full max-w-[1090px] items-center justify-center md:h-[104px]">
-        <p className="text-[14px] leading-[26px] capitalize text-muted">© 2026 PayyMe. All rights reserved.</p>
+      <div className="flex w-full max-w-[1090px] flex-col items-center justify-center gap-[4px] pt-[16px] pb-[104px] md:flex-row md:gap-[24px] lg:h-[104px] lg:py-0">
+        <p className="text-[14px] leading-[26px] whitespace-nowrap capitalize text-muted">© 2026 PayyMe. All rights reserved.</p>
+        <button type="button" onClick={openCookieSettings} className="cursor-pointer text-[14px] leading-[26px] text-muted underline hover:text-white">
+          Cookie settings
+        </button>
       </div>
     </footer>
   )
