@@ -18,7 +18,7 @@ const STORY = [
     text: "Every day, we add our cards to online platforms to try a new feature, pay for a tool once, or subscribe to a service like Netflix because we can afford it that month. Sometimes, we forget to cancel the subscription, remove our cards or revoke the merchant's authorization to charge us.",
   },
   { text: 'Before long, a payment we once agreed to becomes a payment we no longer want.' },
-  { text: 'Consent once is not Consent forever.', quote: true },
+  { text: 'Consent once is not consent forever.', quote: true },
   {
     text: 'Beyond subscriptions, we make payments trusting that we will receive exactly what we paid for. Yet, that trust is not always protected. From paying for goods and services that never arrive to dealing with fraudulent transactions, unexpected deductions and limited control over how money leaves an account, the payment experience can leave people vulnerable.',
   },
@@ -142,8 +142,8 @@ export default function About() {
           <p className="mt-[8px] max-w-[938px] text-[16px] leading-[1.7] text-[#757575] md:text-[18px] md:leading-[32.5px]">{INTRO}</p>
         </section>
 
-        <div id="story" className="mt-[48px] border-b-[0.8px] border-[rgba(232,232,240,0.6)] md:mt-[61px]">
-          <span className="inline-flex h-[53.6px] items-center border-b-[1.6px] border-brand px-[24px] text-[14px] leading-[20px] font-semibold text-brand">
+        <div id="story" className="mt-[48px] border-b-[1.6px] border-brand md:mt-[61px]">
+          <span className="inline-flex h-[53.6px] items-center px-[24px] text-[14px] leading-[20px] font-semibold text-brand">
             Our Story
           </span>
         </div>
