@@ -50,35 +50,30 @@ const MISSION = [
 // Dark and cream cards alternate in a checkerboard, as in the design; the fifth spans both columns.
 const VALUES = [
   {
-    icon: '✅',
     title: 'Consent',
     tagline: 'Your money. Your decision.',
     body: 'We believe every payment should be intentional. People deserve to understand and approve the transactions they make, with meaningful control over when and how their money is spent.',
     light: false,
   },
   {
-    icon: '🤝',
     title: 'Trust',
     tagline: 'Trust is earned, not assumed.',
     body: 'We are building a system that encourages accountability between buyers and sellers. Through greater transaction transparency and safeguards, we want to make trust an integral part of everyday payments.',
     light: true,
   },
   {
-    icon: '🔐',
     title: 'Security',
     tagline: 'Your financial safety matters.',
     body: 'We are committed to building with security at the forefront, protecting transactions and continuously improving the safeguards that help people use PayyMe with confidence.',
     light: true,
   },
   {
-    icon: '✨',
     title: 'Simplicity',
     tagline: 'Payments should not be complicated.',
     body: 'We believe financial technology should make life easier, not introduce unnecessary complexity. We strive to create straightforward experiences that anyone can understand and use.',
     light: false,
   },
   {
-    icon: '🔍',
     title: 'Transparency',
     tagline: 'No surprises. No unnecessary uncertainty.',
     body: 'We believe people should have clarity about their payments, including the amount, recipient and purpose of every transaction. Clear information creates better decisions and stronger relationships.',
@@ -206,7 +201,6 @@ export default function About() {
                     : 'rounded-[16.815px] border-[0.841px] border-white/10 bg-white/5 p-[25.222px]'
                 }`}
               >
-                <p className="text-[36px] leading-[40px]">{v.icon}</p>
                 <div className="flex flex-col gap-[4px]">
                   <h3 className={`text-[24px] leading-[32px] font-bold ${v.light ? 'text-[#0b1c30]' : 'text-white'}`}>{v.title}</h3>
                   <p className={`text-[16px] leading-[24px] font-semibold ${v.light ? 'text-[#09734d]' : 'text-brand'}`}>{v.tagline}</p>
