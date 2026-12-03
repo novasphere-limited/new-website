@@ -1,6 +1,5 @@
 import Navbar from './Navbar.jsx'
 import Footer from './Footer.jsx'
-import QrCard from './QrCard.jsx'
 import heroPattern from '../assets/home/hero-pattern.png'
 import contoursLeft from '../assets/home/hero-contours-left.svg'
 
@@ -29,7 +28,6 @@ export default function PageShell({ children }) {
         <div className="px-[16px] lg:pt-[24px] xl:px-[120px]">
           <Navbar />
         </div>
-        <QrCard className="absolute right-[20px] top-[580px] z-30" />
         <main>{children}</main>
         <div className="pt-[64px] xl:pt-[96px]">
           <Footer />

@@ -6,8 +6,6 @@ import phone1 from '../../assets/home/hero-phone-1.webp'
 import phone2 from '../../assets/home/hero-phone-2.webp'
 import phone3 from '../../assets/home/hero-phone-3.webp'
 import phoneShadow from '../../assets/home/phone-shadow.png'
-import qrCode from '../../assets/home/qr-code.png'
-import qrLogo from '../../assets/home/qr-logo.png'
 
 const TAGS = ['simple', 'safe', 'consent']
 
@@ -74,18 +72,6 @@ export default function Hero() {
           <HeroPhones />
         </div>
       </div>
-
-      <a
-        href="/#download"
-        className="absolute right-[20px] top-[484px] hidden h-[163.425px] w-[136px] flex-col items-center rounded-[12px] bg-white pt-[12.8px] xl:flex"
-        aria-label="Get the app"
-      >
-        <span className="relative size-[102.4px]">
-          <img alt="" src={qrCode} className="size-full" />
-          <img alt="" src={qrLogo} className="absolute left-[38.2px] top-[40.2px] h-[22.78px] w-[26.339px] object-bottom" />
-        </span>
-        <span className="mt-[10px] font-inter text-[15px] leading-[21.429px] font-medium tracking-[0.2625px] text-[#1b1b1b]">Get the app</span>
-      </a>
     </section>
   )
 }
