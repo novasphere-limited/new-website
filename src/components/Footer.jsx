@@ -43,7 +43,7 @@ export default function Footer() {
             </Link>
             <div className="flex items-center gap-[8px]">
               <img alt="" src={mailIcon} className="size-[24px]" />
-              <a href={`mailto:${SUPPORT_EMAIL}`} className="text-[16px] leading-[26px] capitalize text-muted underline">
+              <a href={`mailto:${SUPPORT_EMAIL}`} className="text-[16px] leading-[26px] lowercase text-muted underline">
                 {SUPPORT_EMAIL}
               </a>
             </div>
