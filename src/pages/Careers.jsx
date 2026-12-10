@@ -46,9 +46,9 @@ function HowWeWork() {
           </div>
         ))}
       </div>
-      <SliderDots count={HOW_WE_WORK.length} active={active} onSelect={goTo} className="mt-[20px] md:hidden" />
+      <CarouselArrows onPrev={() => scroll(-1)} onNext={() => scroll(1)} className="mt-[20px] justify-end md:hidden" />
       <div className="hidden md:block">
-        <CarouselArrows onPrev={() => scroll(-1)} onNext={() => scroll(1)} className="mt-[24px]" />
+        <SliderDots count={HOW_WE_WORK.length} active={active} onSelect={goTo} className="mt-[24px]" />
       </div>
     </section>
   )

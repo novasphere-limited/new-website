@@ -1,4 +1,4 @@
-// Page dots under a slider on phones: the current slide is a wide pill, the rest are dots.
+// Page dots under a slider on larger screens (phones get arrows): the current slide is a wide pill, the rest are dots.
 export default function SliderDots({ count, active, onSelect, className = '' }) {
   return (
     <div className={`flex justify-center gap-[6px] ${className}`}>

@@ -29,7 +29,7 @@ function TopicCard({ topic }) {
 }
 
 function Block({ block }) {
-  if (block.h) return <h4 className="mb-[8px] text-[20px] font-medium text-white md:text-[24px]">{block.h}</h4>
+  if (block.h) return <h4 className="mb-[8px] text-[20px] font-semibold text-white md:text-[24px]">{block.h}</h4>
   if (block.list)
     return (
       <ul className="mb-[24px] ms-[20px] list-disc text-[16px] leading-[1.6] text-white/70">
@@ -51,7 +51,7 @@ function Topic({ topic }) {
         <Link to={faqLink()} className="mb-[16px] inline-block text-[14px] text-brand hover:underline">
           ← All FAQ topics
         </Link>
-        <h3 className="mb-[16px] text-[24px] font-medium text-white md:text-[30px] lg:text-[36px]">{topic.heading}</h3>
+        <h3 className="mb-[16px] text-[24px] font-semibold text-white md:text-[30px] lg:text-[36px]">{topic.heading}</h3>
         <p className="mb-[24px] text-[14px] text-white/50">{topic.subtitle}</p>
         <img alt="" src={topic.image} className="mb-[24px] h-[250px] w-full rounded-[8px] object-cover" />
         {topic.blocks.map((b, i) => (
@@ -64,7 +64,7 @@ function Topic({ topic }) {
         </div>
       </article>
       <aside className="w-full">
-        <h3 className="mb-[24px] text-[20px] font-medium text-white sm:text-[24px] md:text-[30px] lg:text-[36px]">Related Articles</h3>
+        <h3 className="mb-[24px] text-[20px] font-semibold text-white sm:text-[24px] md:text-[30px] lg:text-[36px]">Related Articles</h3>
         <div className="flex flex-col gap-[16px]">
           {related.map((t) => (
             <TopicCard key={t.id} topic={t} />

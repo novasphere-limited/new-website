@@ -15,6 +15,9 @@ import avatar4 from '../../assets/home/avatar-4.png'
 import avatar5 from '../../assets/home/avatar-5.png'
 import quoteBadge from '../../assets/home/quote-badge.svg'
 import quoteMark from '../../assets/home/quote-mark.svg'
+import cardMobile from '../../assets/home/testimonial-card-mobile.svg'
+import glowMobile from '../../assets/home/testimonial-glow-mobile.svg'
+import orbitsMobile from '../../assets/home/testimonial-orbits-mobile.svg'
 
 const TESTIMONIALS = [
   {
@@ -42,13 +45,68 @@ const SPOTS = [
   { x: -485.5, y: -110.5, size: 70 },
 ]
 
-// The cluster is drawn on a stage the size of the desktop card. On desktop the
-// stage covers the card; on smaller screens it is shrunk around the cluster's
-// centre (238.5, 244.5) and shown on its own above the quote.
+// The same spots on the mobile card, measured from the centre of its portrait box.
+const MOBILE_SPOTS = [
+  { x: -0.37, y: 2.38, size: 92.84 },
+  { x: 64.83, y: -72.53, size: 46.09 },
+  { x: 78.95, y: 72.53, size: 46.09 },
+  { x: -69.97, y: 60.98, size: 46.09 },
+  { x: -78.95, y: -72.53, size: 46.09 },
+]
+
+function Faces({ spots, turn }) {
+  return AVATARS.map((src, i) => {
+    const spot = spots[(i - turn + AVATARS.length * 100) % AVATARS.length]
+    const centre = spot === spots[0]
+    return (
+      <div
+        key={src}
+        className={`absolute -translate-x-1/2 -translate-y-1/2 transition-all duration-[900ms] ease-in-out motion-reduce:transition-none ${centre ? 'z-10' : 'z-0'}`}
+        style={{ left: `calc(50% + ${spot.x}px)`, top: `calc(50% + ${spot.y}px)`, width: spot.size, height: spot.size }}
+      >
+        <img alt="" src={src} className="block size-full max-w-none" />
+      </div>
+    )
+  })
+}
+
+// Below xl the quote sits in its own card, with a smaller cluster in a
+// 302×190 box at the top and the orbit rings spilling past it.
+function MobileCluster({ turn }) {
+  return (
+    <>
+      <img
+        alt=""
+        src={orbitsMobile}
+        className="pointer-events-none absolute left-[calc(50%+4.86px)] top-[123.37px] size-[322.27px] max-w-none -translate-x-1/2 -translate-y-1/2"
+      />
+      <div className="pointer-events-none relative h-[190px] w-[302px] shrink-0 overflow-hidden">
+        <img
+          alt=""
+          src={glowMobile}
+          className="absolute left-[calc(50%+0.53px)] top-[calc(50%+3.62px)] h-[201.26px] w-[209.26px] max-w-none -translate-x-1/2 -translate-y-1/2"
+        />
+        <Faces spots={MOBILE_SPOTS} turn={turn} />
+        <img
+          alt=""
+          src={quoteBadge}
+          className="absolute z-20 left-[calc(50%+44.92px)] top-[calc(50%+2.62px)] size-[34.26px] -translate-x-1/2 -translate-y-1/2"
+        />
+        <img
+          alt=""
+          src={quoteMark}
+          className="absolute z-20 left-[calc(50%+44.92px)] top-[calc(50%+1.9px)] h-[11.58px] w-[14.96px] -translate-x-1/2 -translate-y-1/2"
+        />
+      </div>
+    </>
+  )
+}
+
+// The desktop cluster is drawn on a stage the size of the desktop card.
 function AvatarCluster({ turn }) {
   return (
-    <div className="pointer-events-none relative mb-[16px] h-[300px] overflow-hidden xl:static xl:m-0 xl:h-auto xl:overflow-visible">
-      <div className="absolute left-1/2 top-1/2 h-[477px] w-[1203px] origin-[238.5px_244.5px] -translate-x-[238.5px] -translate-y-[244.5px] scale-[0.66] xl:left-0 xl:top-0 xl:translate-none xl:scale-100">
+    <div className="pointer-events-none hidden xl:block">
+      <div className="absolute left-0 top-0 h-[477px] w-[1203px]">
         <div className="absolute left-[calc(50%-363.02px)] top-[calc(50%+28.62px)] h-[55.759px] w-[89.069px] -translate-x-1/2 -translate-y-1/2">
           <div className="absolute inset-[-141.72%_-88.72%]">
             <img alt="" src={glow2} className="block size-full max-w-none" />
@@ -68,19 +126,7 @@ function AvatarCluster({ turn }) {
           </div>
         ))}
   
-        {AVATARS.map((src, i) => {
-          const spot = SPOTS[(i - turn + AVATARS.length * 100) % AVATARS.length]
-          const centre = spot === SPOTS[0]
-          return (
-            <div
-              key={src}
-              className={`absolute -translate-x-1/2 -translate-y-1/2 transition-all duration-[900ms] ease-in-out motion-reduce:transition-none ${centre ? 'z-10' : 'z-0'}`}
-              style={{ left: `calc(50% + ${spot.x}px)`, top: `calc(50% + ${spot.y}px)`, width: spot.size, height: spot.size }}
-            >
-              <img alt="" src={src} className="block size-full max-w-none" />
-            </div>
-          )
-        })}
+        <Faces spots={SPOTS} turn={turn} />
         <img
           alt=""
           src={quoteBadge}
@@ -104,29 +150,35 @@ export default function Testimonials() {
   const auto = useAutoAdvance(() => step(1), 3500)
 
   return (
-    <section id="reviews" className="mx-auto flex w-full max-w-[1203px] flex-col items-center gap-[8px] px-[16px] xl:px-0">
-      <h2 className="max-w-[1124px] text-center text-[32px] leading-[1.5] font-bold tracking-[-0.5px] text-[#d4d5d7] md:text-[48px] md:font-medium">
+    <section id="reviews" className="mx-auto flex w-full max-w-[1203px] flex-col items-center px-[16px] md:gap-[8px] xl:px-0">
+      <h2 className="max-w-[1124px] text-center text-[28px] leading-[37px] font-bold text-[#d4d5d7] md:text-[48px] md:leading-[1.5] md:font-medium md:tracking-[-0.5px]">
         What customers say about <span className="text-brand">PayyMe.</span>
       </h2>
-      <div className="flex h-[95px] w-[22px] items-center justify-center">
-        <img alt="" src={divider} className="h-[22px] w-[95px] max-w-none -rotate-90" />
+      <div className="flex h-[31px] w-[14px] items-center justify-center md:h-[95px] md:w-[22px]">
+        <img alt="" src={divider} className="h-[15px] w-[64.7px] max-w-none -rotate-90 md:h-[22px] md:w-[95px]" />
       </div>
 
       <div {...auto} className="relative w-full xl:h-[477.007px]">
         <img alt="" src={cardOutline} className="absolute left-[7px] top-[18px] hidden h-[443px] w-[1196px] max-w-none xl:block" />
         <AvatarCluster turn={turn} />
 
-        <div className="relative flex flex-col gap-[32px] xl:absolute xl:left-[446px] xl:top-[96px] xl:gap-[86px]">
-          <p className="text-[20px] leading-[1.5] text-[#fffffe] md:text-[28px] xl:w-[712px]">{t.quote}</p>
-          <div className="flex flex-col gap-[10px]">
-            <p className="text-[20px] leading-[1.5] font-medium whitespace-nowrap text-[#fffffe] md:text-[24px]">{t.name}</p>
-            <p className="text-[16px] leading-[1.5] text-[#bebebe] md:text-[18px]">{t.role}</p>
+        <div className="relative mx-auto mt-[30px] flex max-w-[356px] flex-col items-center gap-[32px] overflow-hidden rounded-[18px] px-[16px] py-[24px] md:mt-0 md:max-w-[480px] xl:static xl:m-0 xl:block xl:max-w-none xl:overflow-visible xl:rounded-none xl:p-0">
+          <img alt="" src={cardMobile} className="pointer-events-none absolute inset-0 size-full max-w-none xl:hidden" />
+          <div className="contents xl:hidden">
+            <MobileCluster turn={turn} />
+          </div>
+          <div className="relative flex w-full flex-col gap-[24px] xl:absolute xl:left-[446px] xl:top-[96px] xl:w-auto xl:gap-[86px]">
+            <p className="text-[20px] leading-[30px] text-[#fffffe] md:text-[24px] md:leading-[1.5] xl:w-[712px] xl:text-[28px]">{t.quote}</p>
+            <div className="flex flex-col gap-[5px] xl:gap-[10px]">
+              <p className="text-[16px] leading-[24px] font-medium text-[#fffffe] xl:text-[24px] xl:leading-[1.5] xl:whitespace-nowrap">{t.name}</p>
+              <p className="text-[13px] leading-[20px] text-gray-200 xl:text-[18px] xl:leading-[1.5] xl:text-[#bebebe]">{t.role}</p>
+            </div>
           </div>
         </div>
 
-        <SliderDots count={AVATARS.length} active={turn} onSelect={setTurn} className="mt-[32px] xl:hidden" />
+        <CarouselArrows onPrev={() => step(-1)} onNext={() => step(1)} className="mx-auto mt-[28px] max-w-[356px] justify-end md:max-w-[480px] xl:hidden" />
         <div className="hidden xl:block">
-          <CarouselArrows onPrev={() => step(-1)} onNext={() => step(1)} className="absolute left-[1019px] top-[399px]" />
+          <SliderDots count={AVATARS.length} active={turn} onSelect={setTurn} className="absolute left-[446px] top-[420px]" />
         </div>
       </div>
     </section>

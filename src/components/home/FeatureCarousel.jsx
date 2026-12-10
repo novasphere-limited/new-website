@@ -141,17 +141,17 @@ export default function FeatureCarousel() {
         <InvoiceCard />
       </div>
 
-      {/* Phones: page dots under the first card, as in the mobile design. */}
-      <SliderDots count={4} active={active} onSelect={goTo} className="mt-[16px] md:hidden" />
+      {/* Arrows on phones, page dots on larger screens. */}
+      <CarouselArrows
+        onPrev={() => scroll(-1)}
+        onNext={() => scroll(1)}
+        prevDisabled={atStart}
+        nextDisabled={atEnd}
+        className="mt-[16px] justify-end px-[16px] md:hidden"
+      />
 
       <div className="hidden md:block">
-        <CarouselArrows
-          onPrev={() => scroll(-1)}
-          onNext={() => scroll(1)}
-          prevDisabled={atStart}
-          nextDisabled={atEnd}
-          className="absolute right-[120.25px] top-[772px]"
-        />
+        <SliderDots count={4} active={active} onSelect={goTo} className="absolute inset-x-0 top-[790px]" />
       </div>
     </section>
   )

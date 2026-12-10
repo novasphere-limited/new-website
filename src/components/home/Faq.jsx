@@ -1,33 +1,6 @@
 import { useState } from 'react'
 import plusIcon from '../../assets/home/faq-plus.svg'
-
-// Answers are not in the design; confirm this copy with the product team before launch.
-const FAQS = [
-  {
-    q: 'How can I reset my password?',
-    a: 'On the login screen, tap “Forgot password” and follow the steps to verify your account and set a new password.',
-  },
-  {
-    q: 'Can I request payment in a different currency?',
-    a: 'When you create a payment request, choose the currency you want to be paid in from the currencies available on your account.',
-  },
-  {
-    q: 'What documents can I use to verify my identity?',
-    a: 'The app lists the accepted government-issued IDs for your country during verification. Have a clear photo of your ID ready.',
-  },
-  {
-    q: 'How long does PayyMe hold money in escrow?',
-    a: 'Funds stay in escrow until the release conditions agreed by the sender and the recipient are met.',
-  },
-  {
-    q: 'Can I change my daily transaction limit?',
-    a: 'Your limits depend on your verification level. Complete further verification in the app to raise them, or contact support.',
-  },
-  {
-    q: 'How to pay bills on PayyMe?',
-    a: 'Open Pay Bills in the app, pick the biller, enter the details and confirm the payment.',
-  },
-]
+import { HOME_FAQS as FAQS } from '../../data/faq.js'
 
 export function FaqItem({ item, open, onToggle }) {
   return (
@@ -49,7 +22,21 @@ export function FaqItem({ item, open, onToggle }) {
           </span>
         </span>
       </button>
-      {open && <p className="px-[16px] pb-[16px] text-[15px] leading-[1.6] text-white/60 md:px-[24px] md:pb-[20px]">{item.a}</p>}
+      {open && (
+        <div className="flex flex-col gap-[12px] px-[16px] pb-[16px] text-[15px] leading-[1.6] text-white/60 md:px-[24px] md:pb-[20px]">
+          {[].concat(item.a).map((part, i) =>
+            typeof part === 'string' ? (
+              <p key={i}>{part}</p>
+            ) : (
+              <ul key={i} className="ms-[20px] list-disc">
+                {part.list.map((li) => (
+                  <li key={li}>{li}</li>
+                ))}
+              </ul>
+            ),
+          )}
+        </div>
+      )}
     </div>
   )
 }

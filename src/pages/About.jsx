@@ -1,6 +1,6 @@
 import { useRef, useState } from 'react'
 import PageShell from '../components/PageShell.jsx'
-import SliderDots from '../components/SliderDots.jsx'
+import CarouselArrows from '../components/CarouselArrows.jsx'
 import useAutoAdvance, { scrollTrackForward } from '../hooks/useAutoAdvance.js'
 import story1 from '../assets/about/story-1.webp'
 import story2 from '../assets/about/story-2.webp'
@@ -103,7 +103,13 @@ function StorySlider() {
           <img key={src} alt="" src={src} className="h-[280px] w-full shrink-0 snap-start object-cover sm:h-[380px]" />
         ))}
       </div>
-      <SliderDots count={STORY_PHOTOS.length} active={active} onSelect={goTo} className="mt-[14px]" />
+      <CarouselArrows
+        onPrev={() => goTo(Math.max(active - 1, 0))}
+        onNext={() => goTo(Math.min(active + 1, STORY_PHOTOS.length - 1))}
+        prevDisabled={active === 0}
+        nextDisabled={active === STORY_PHOTOS.length - 1}
+        className="mt-[14px] justify-end"
+      />
     </div>
   )
 }
@@ -132,16 +138,12 @@ export default function About() {
     <PageShell>
       <div className="mx-auto w-full max-w-[1200px] px-[16px] pt-[48px] xl:px-0 xl:pt-[104px]">
         <section className="mx-auto flex max-w-[1184px] flex-col items-center rounded-[20px] bg-[#f8f7e2] px-[20px] py-[72px] text-center md:px-[80px] md:py-[130px]">
-          <p className="text-[11px] leading-[16.5px] tracking-[1.65px] text-[#09734d] uppercase">Our Story</p>
+          <p className="text-[11px] leading-[16.5px] font-bold tracking-[1.65px] text-[#09734d] uppercase">Our Story</p>
           <h1 className="mt-[8px] max-w-[970px] text-[36px] leading-[1.2] font-black text-[#293443] md:text-[60px] md:leading-[83px]">About PayyMe</h1>
           <p className="mt-[8px] max-w-[938px] text-[16px] leading-[1.7] text-[#757575] md:text-[18px] md:leading-[32.5px]">{INTRO}</p>
         </section>
 
-        <div id="story" className="mt-[48px] border-b-[1.6px] border-brand md:mt-[61px]">
-          <span className="inline-flex h-[53.6px] items-center px-[24px] text-[14px] leading-[20px] font-semibold text-brand">
-            Our Story
-          </span>
-        </div>
+        <div id="story" className="mt-[48px] border-b-[1.6px] border-brand md:mt-[61px]" />
 
         <section className="mt-[40px] flex flex-col gap-[40px] md:mt-[56px]">
           <StorySlider />
@@ -161,8 +163,7 @@ export default function About() {
               />
             </div>
           </div>
-          <div className="flex max-w-[880px] flex-col gap-[20px]">
-            <h2 className="text-[36px] leading-[54px] font-semibold text-white md:text-[48px]">Our Story</h2>
+          <div className="flex flex-col gap-[20px]">
             {STORY.map((p) => (
               <StoryParagraph key={p.text} {...p} />
             ))}
