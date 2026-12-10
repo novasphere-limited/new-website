@@ -29,7 +29,7 @@ const FAQS = [
   },
 ]
 
-function FaqItem({ item, open, onToggle }) {
+export function FaqItem({ item, open, onToggle }) {
   return (
     // Phones: flush dark cards with a chevron, as in the mobile design; desktop keeps the bordered cards.
     <div className="overflow-hidden rounded-[10px] bg-[#09130e] md:min-h-[85.6px] md:rounded-[16px] md:border-[0.8px] md:border-white/10 md:bg-white/5">

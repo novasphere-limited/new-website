@@ -60,14 +60,14 @@ function PhoneFan() {
 }
 
 // Phones and tablets, from the mobile design: the same fan at 62% size under the
-// buttons, over a warm glow and three faint rings, running off the right edge.
+// buttons, over a soft warm glow and three faint rings, running off the right edge.
 const MOBILE_SCALE = 0.6245
 const FAN_ORIGIN = { x: 634.77, y: 73.48 } // top-left of the fan in the desktop frame
 
 function MobilePhones() {
   return (
     <div className="pointer-events-none relative -mx-[16px] mt-[24px] h-[320px] xl:hidden">
-      <div className="absolute -top-[110px] left-[4%] h-[470px] w-[100%] rounded-full bg-[radial-gradient(closest-side,#fff0b0,#ffc27a_45%,#ff8a5c_72%,transparent)] blur-[24px]" />
+      <div className="absolute -top-[110px] left-[4%] h-[470px] w-[100%] rounded-full bg-[radial-gradient(closest-side,#fff0b0,#ffc27a_45%,#ff8a5c_72%,transparent)] opacity-35 blur-[32px]" />
       <div className="absolute inset-0 overflow-hidden">
         {[0, 17.27, 34.54].map((d) => (
           <div

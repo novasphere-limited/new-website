@@ -9,6 +9,9 @@ import BlogPost from './pages/BlogPost.jsx'
 import Careers from './pages/Careers.jsx'
 import CareerDetail from './pages/CareerDetail.jsx'
 import Legal from './pages/Legal.jsx'
+import GetStarted from './pages/GetStarted.jsx'
+import Faq from './pages/Faq.jsx'
+import FaqTopic from './pages/FaqTopic.jsx'
 import CookieConsent from './components/CookieConsent.jsx'
 import QrCard from './components/QrCard.jsx'
 
@@ -46,6 +49,9 @@ export default function App() {
         <Route path="/careers" element={<Careers />} />
         <Route path="/careers/:ref" element={<CareerDetail />} />
         <Route path="/legal" element={<Legal />} />
+        <Route path="/get-started" element={<GetStarted />} />
+        <Route path="/faq" element={<Faq />} />
+        <Route path="/faq/:id" element={<FaqTopic />} />
         <Route path="*" element={<Home />} />
       </Routes>
       <QrCard />

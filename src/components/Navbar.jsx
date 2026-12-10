@@ -134,7 +134,7 @@ function MobileDock({ open, setOpen, onNavigate }) {
             )}
           </button>
           <Link
-            to="/#download"
+            to="/get-started"
             onClick={onNavigate}
             className="flex h-[48px] items-center gap-[4px] rounded-full bg-brand-600 px-[18px] font-inter text-[15px] font-medium text-white shadow-[0px_10px_15px_0px_rgba(20,236,9,0.08)]"
           >
@@ -225,7 +225,7 @@ export default function Navbar() {
             </nav>
 
             <Link
-              to="/#download"
+              to="/get-started"
               className="hidden items-center rounded-full bg-brand-600 px-[16px] py-[10px] font-inter text-[14px] leading-[21px] font-medium text-white shadow-[0px_10px_15px_0px_rgba(20,236,9,0.08),0px_4px_6px_0px_rgba(9,236,35,0.12)] transition hover:brightness-110 lg:flex"
             >
               Open Account with PayyMe

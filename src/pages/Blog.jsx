@@ -142,6 +142,12 @@ export default function Blog() {
                 {c}
               </button>
             ))}
+            <Link
+              to="/faq"
+              className="flex h-[33.6px] items-center rounded-full border border-white/30 px-[16px] text-[14px] leading-[20px] text-white/55 transition hover:text-white"
+            >
+              FAQ’s
+            </Link>
           </div>
           <label className="relative h-[37.6px] w-full max-w-[288px]">
             <img alt="" src={searchIcon} className="absolute left-[12px] top-[10.8px] size-[16px]" />
