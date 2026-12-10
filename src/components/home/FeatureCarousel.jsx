@@ -1,5 +1,4 @@
 import { useEffect, useRef, useState } from 'react'
-import CarouselArrows from '../CarouselArrows.jsx'
 import SliderDots from '../SliderDots.jsx'
 import useAutoAdvance, { scrollTrackForward } from '../../hooks/useAutoAdvance.js'
 import escrowBg from '../../assets/home/card-escrow-bg.webp'
@@ -88,31 +87,22 @@ function InvoiceCard() {
 
 export default function FeatureCarousel() {
   const trackRef = useRef(null)
-  const [atStart, setAtStart] = useState(true)
-  const [atEnd, setAtEnd] = useState(false)
   const [active, setActive] = useState(0)
 
   // One card width plus the gap; cards are narrower on phones.
   const stepOf = (el) => el.firstElementChild.offsetWidth + parseFloat(getComputedStyle(el).columnGap || 0)
 
-  const updateEdges = () => {
+  const updateActive = () => {
     const el = trackRef.current
-    if (!el) return
-    setAtStart(el.scrollLeft <= 4)
-    setAtEnd(el.scrollLeft + el.clientWidth >= el.scrollWidth - 4)
-    setActive(Math.round(el.scrollLeft / stepOf(el)))
+    if (el) setActive(Math.round(el.scrollLeft / stepOf(el)))
   }
 
   useEffect(() => {
-    updateEdges()
-    window.addEventListener('resize', updateEdges)
-    return () => window.removeEventListener('resize', updateEdges)
+    updateActive()
+    window.addEventListener('resize', updateActive)
+    return () => window.removeEventListener('resize', updateActive)
   }, [])
 
-  const scroll = (dir) => {
-    const el = trackRef.current
-    el.scrollBy({ left: dir * stepOf(el), behavior: 'smooth' })
-  }
   const goTo = (i) => {
     const el = trackRef.current
     el.scrollTo({ left: i * stepOf(el), behavior: 'smooth' })
@@ -131,7 +121,7 @@ export default function FeatureCarousel() {
 
       <div
         ref={trackRef}
-        onScroll={updateEdges}
+        onScroll={updateActive}
         {...auto}
         className="no-scrollbar mt-[28px] flex snap-x snap-mandatory scroll-px-[16px] gap-[15px] overflow-x-auto px-[16px] md:mt-[60px] md:scroll-px-[24px] md:gap-[24px] md:px-[24px] xl:scroll-px-[120px] xl:px-[120px]"
       >
@@ -141,14 +131,7 @@ export default function FeatureCarousel() {
         <InvoiceCard />
       </div>
 
-      {/* Arrows on phones, page dots on larger screens. */}
-      <CarouselArrows
-        onPrev={() => scroll(-1)}
-        onNext={() => scroll(1)}
-        prevDisabled={atStart}
-        nextDisabled={atEnd}
-        className="mt-[16px] justify-end px-[16px] md:hidden"
-      />
+      <SliderDots count={4} active={active} onSelect={goTo} className="mt-[16px] md:hidden" />
 
       <div className="hidden md:block">
         <SliderDots count={4} active={active} onSelect={goTo} className="absolute inset-x-0 top-[790px]" />

@@ -1,6 +1,6 @@
 import { useRef, useState } from 'react'
 import PageShell from '../components/PageShell.jsx'
-import CarouselArrows from '../components/CarouselArrows.jsx'
+import SliderDots from '../components/SliderDots.jsx'
 import useAutoAdvance, { scrollTrackForward } from '../hooks/useAutoAdvance.js'
 import story1 from '../assets/about/story-1.webp'
 import story2 from '../assets/about/story-2.webp'
@@ -103,13 +103,7 @@ function StorySlider() {
           <img key={src} alt="" src={src} className="h-[280px] w-full shrink-0 snap-start object-cover sm:h-[380px]" />
         ))}
       </div>
-      <CarouselArrows
-        onPrev={() => goTo(Math.max(active - 1, 0))}
-        onNext={() => goTo(Math.min(active + 1, STORY_PHOTOS.length - 1))}
-        prevDisabled={active === 0}
-        nextDisabled={active === STORY_PHOTOS.length - 1}
-        className="mt-[14px] justify-end"
-      />
+      <SliderDots count={STORY_PHOTOS.length} active={active} onSelect={goTo} className="mt-[14px]" />
     </div>
   )
 }

@@ -1,7 +1,6 @@
 import { useMemo, useRef, useState } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
 import PageShell from '../components/PageShell.jsx'
-import CarouselArrows from '../components/CarouselArrows.jsx'
 import SliderDots from '../components/SliderDots.jsx'
 import useAutoAdvance, { scrollTrackForward } from '../hooks/useAutoAdvance.js'
 import { HOW_WE_WORK, JOBS, TEAMS } from '../data/careers.js'
@@ -18,7 +17,6 @@ function HowWeWork() {
   const [active, setActive] = useState(0)
   // One card plus the gap; cards are narrower on phones.
   const stepOf = (el) => el.firstElementChild.offsetWidth + parseFloat(getComputedStyle(el).columnGap || 0)
-  const scroll = (dir) => track.current?.scrollBy({ left: dir * stepOf(track.current), behavior: 'smooth' })
   const goTo = (i) => track.current?.scrollTo({ left: i * stepOf(track.current), behavior: 'smooth' })
   const onScroll = () => setActive(Math.round(track.current.scrollLeft / stepOf(track.current)))
   const auto = useAutoAdvance(() => track.current && scrollTrackForward(track.current, stepOf(track.current)))
@@ -46,10 +44,7 @@ function HowWeWork() {
           </div>
         ))}
       </div>
-      <CarouselArrows onPrev={() => scroll(-1)} onNext={() => scroll(1)} className="mt-[20px] justify-end md:hidden" />
-      <div className="hidden md:block">
-        <SliderDots count={HOW_WE_WORK.length} active={active} onSelect={goTo} className="mt-[24px]" />
-      </div>
+      <SliderDots count={HOW_WE_WORK.length} active={active} onSelect={goTo} className="mt-[20px] md:mt-[24px]" />
     </section>
   )
 }

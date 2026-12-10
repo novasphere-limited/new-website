@@ -1,5 +1,4 @@
 import { useState } from 'react'
-import CarouselArrows from '../CarouselArrows.jsx'
 import SliderDots from '../SliderDots.jsx'
 import useAutoAdvance from '../../hooks/useAutoAdvance.js'
 import divider from '../../assets/home/testimonial-divider.svg'
@@ -146,8 +145,8 @@ export default function Testimonials() {
   // One turn per photo; quotes cycle alongside as more are added to TESTIMONIALS.
   const [turn, setTurn] = useState(0)
   const t = TESTIMONIALS[turn % TESTIMONIALS.length]
-  const step = (dir) => setTurn((i) => (i + dir + AVATARS.length) % AVATARS.length)
-  const auto = useAutoAdvance(() => step(1), 3500)
+  const next = () => setTurn((i) => (i + 1) % AVATARS.length)
+  const auto = useAutoAdvance(next, 3500)
 
   return (
     <section id="reviews" className="mx-auto flex w-full max-w-[1203px] flex-col items-center px-[16px] md:gap-[8px] xl:px-0">
@@ -176,7 +175,7 @@ export default function Testimonials() {
           </div>
         </div>
 
-        <CarouselArrows onPrev={() => step(-1)} onNext={() => step(1)} className="mx-auto mt-[28px] max-w-[356px] justify-end md:max-w-[480px] xl:hidden" />
+        <SliderDots count={AVATARS.length} active={turn} onSelect={setTurn} className="mt-[28px] xl:hidden" />
         <div className="hidden xl:block">
           <SliderDots count={AVATARS.length} active={turn} onSelect={setTurn} className="absolute left-[446px] top-[420px]" />
         </div>
