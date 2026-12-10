@@ -143,27 +143,25 @@ export default function About() {
           </span>
         </div>
 
-        <section className="mt-[40px] flex flex-col gap-[24px] md:mt-[56px] lg:flex-row lg:items-start">
+        <section className="mt-[40px] flex flex-col gap-[40px] md:mt-[56px]">
           <StorySlider />
-          <div className="hidden flex-col gap-[24px] lg:flex lg:w-[587.975px] lg:shrink-0">
-            <div className="flex gap-[19px]">
-              <Photo src={story1} className="h-[193.837px] flex-1 rounded-[15.433px]" />
-              <Photo src={story2} className="h-[193.837px] flex-1 rounded-[15.433px]" />
+          <div className="hidden flex-col gap-[24px] lg:flex">
+            <div className="flex gap-[24px]">
+              <Photo src={story1} className="h-[300px] flex-1 rounded-[15.433px]" />
+              <Photo src={story2} className="h-[300px] flex-1 rounded-[15.433px]" />
             </div>
             <div className="flex">
               <Photo
                 src={story3}
-                className="h-[298.96px] flex-1 rounded-l-[15px] border-y-[0.9px] border-l-[0.9px] border-white/20"
-                imgClassName="absolute left-0 top-[-4.78%] h-[140.88%] w-full"
+                className="h-[420px] flex-1 rounded-l-[15px] border-y-[0.9px] border-l-[0.9px] border-white/20"
               />
               <Photo
                 src={story4}
-                className="h-[298.96px] flex-1 rounded-r-[15px] border-y-[0.9px] border-r-[0.9px] border-white/20"
-                imgClassName="absolute left-[-16.33%] top-[-0.06%] h-[100.12%] w-[154.76%]"
+                className="h-[420px] flex-1 rounded-r-[15px] border-y-[0.9px] border-r-[0.9px] border-white/20"
               />
             </div>
           </div>
-          <div className="flex flex-col gap-[20px] lg:w-[585px]">
+          <div className="flex max-w-[880px] flex-col gap-[20px]">
             <h2 className="text-[36px] leading-[54px] font-semibold text-white md:text-[48px]">Our Story</h2>
             {STORY.map((p) => (
               <StoryParagraph key={p.text} {...p} />

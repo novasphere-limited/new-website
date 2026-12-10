@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useState } from 'react'
-import { Link } from 'react-router-dom'
+import { Link, useSearchParams } from 'react-router-dom'
 import PageShell from '../components/PageShell.jsx'
+import { FaqSection, faqLink } from '../components/faq/FaqParts.jsx'
 import { AuthorMeta, BlogCard, BlogCover, NewsletterBox } from '../components/blog/BlogParts.jsx'
 import { ARTICLES, CATEGORIES } from '../data/blog.js'
 import { BLOG_API_ENABLED, listBlogs, listCategories } from '../lib/blogApi.js'
@@ -98,10 +99,14 @@ export default function Blog() {
   const [page, setPage] = useState(1)
   const { categories, featured, articles, total, pages, status, retry } = useArticles(category, query, page)
   const filtering = category !== 'All' || query.trim() !== ''
+  // ?faq swaps the articles for the FAQ topics; ?faq=2 opens one topic.
+  const [params, setParams] = useSearchParams()
+  const faqOpen = params.has('faq')
 
   const pick = (c) => {
     setCategory(c)
     setPage(1)
+    if (faqOpen) setParams({})
   }
 
   const goTo = (n) => {
@@ -136,20 +141,22 @@ export default function Blog() {
                 type="button"
                 onClick={() => pick(c)}
                 className={`h-[33.6px] cursor-pointer rounded-full px-[16px] text-[14px] leading-[20px] transition ${
-                  category === c ? 'border-[0.8px] border-brand bg-brand text-white' : 'border border-white/30 text-white/55 hover:text-white'
+                  category === c && !faqOpen ? 'border-[0.8px] border-brand bg-brand text-white' : 'border border-white/30 text-white/55 hover:text-white'
                 }`}
               >
                 {c}
               </button>
             ))}
             <Link
-              to="/faq"
-              className="flex h-[33.6px] items-center rounded-full border border-white/30 px-[16px] text-[14px] leading-[20px] text-white/55 transition hover:text-white"
+              to={faqLink()}
+              className={`flex h-[33.6px] items-center rounded-full px-[16px] text-[14px] leading-[20px] transition ${
+                faqOpen ? 'border-[0.8px] border-brand bg-brand text-white' : 'border border-white/30 text-white/55 hover:text-white'
+              }`}
             >
               FAQ’s
             </Link>
           </div>
-          <label className="relative h-[37.6px] w-full max-w-[288px]">
+          <label className={`relative h-[37.6px] w-full max-w-[288px] ${faqOpen ? 'hidden' : ''}`}>
             <img alt="" src={searchIcon} className="absolute left-[12px] top-[10.8px] size-[16px]" />
             <input
               type="search"
@@ -164,7 +171,7 @@ export default function Blog() {
           </label>
         </div>
 
-        {featured && !filtering && (
+        {featured && !filtering && !faqOpen && (
           <Link to={`/blog/${featured.slug}`} className="group mt-[24px] grid items-center gap-[40px] pt-[16px] lg:grid-cols-[636px_523px]">
             <BlogCover article={featured} className="h-[300px] border-white/17 md:h-[420px]" />
             <div className="flex flex-col gap-[24px]">
@@ -183,6 +190,14 @@ export default function Blog() {
         )}
       </section>
 
+      {faqOpen ? (
+        <section id="faq" className="mx-auto mt-[24px] max-w-[1198px] scroll-mt-[24px] px-[16px] py-[56px] xl:px-[24px] xl:py-[80px]">
+          <div className="mb-[32px] flex h-[44.8px] items-start border-b-[0.8px] border-white/8">
+            <h2 className="text-[18px] leading-[28px] font-semibold text-white">Frequently asked questions</h2>
+          </div>
+          <FaqSection topicId={params.get('faq')} />
+        </section>
+      ) : (
       <section id="articles" className="mx-auto mt-[24px] max-w-[1198px] px-[16px] py-[56px] xl:px-[24px] xl:py-[80px]">
         <div className="flex h-[44.8px] items-start justify-between border-b-[0.8px] border-white/8">
           <p className="text-[18px] leading-[28px] font-semibold text-white">{category === 'All' ? 'All articles' : category}</p>
@@ -238,6 +253,7 @@ export default function Blog() {
           </div>
         )}
       </section>
+      )}
 
       <div className="mx-auto max-w-[1198px] px-[16px] xl:px-0">
         <NewsletterBox />

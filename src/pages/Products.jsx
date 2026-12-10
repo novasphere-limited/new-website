@@ -5,7 +5,6 @@ import chipA from '../assets/products/chip-a.png'
 import chipB from '../assets/products/chip-b.png'
 import chipEscrow from '../assets/products/chip-escrow.png'
 import logo from '../assets/home/logo.webp'
-import walletMockup from '../assets/products/wallet-mockup.webp'
 import walletCheck from '../assets/products/wallet-check.svg'
 import moneySilver from '../assets/products/money-phone-silver.png'
 import moneyScreen from '../assets/products/money-phone-screen.webp'
@@ -203,8 +202,7 @@ function Ecosystem() {
 
 function Wallet() {
   return (
-    <section id="wallet" className="mx-auto mt-[64px] flex max-w-[1199px] scroll-mt-[24px] flex-col items-center gap-[48px] px-[16px] py-[48px] lg:flex-row lg:gap-[131px] xl:mt-[151px] xl:px-0">
-      <img alt="" src={walletMockup} className="h-auto w-[339px] max-w-full shrink-0" />
+    <section id="wallet" className="mx-auto mt-[64px] flex max-w-[1199px] scroll-mt-[24px] flex-col px-[16px] py-[48px] xl:mt-[151px] xl:px-0">
       <div className="flex flex-col gap-[28px]">
         <Eyebrow>The Wallet</Eyebrow>
         <div className="flex flex-col gap-[12px]">

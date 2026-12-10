@@ -70,7 +70,7 @@ export const FOOTER_COLUMNS = [
     title: 'product',
     links: [
       { label: 'Features', to: '/products' },
-      { label: 'FAQs', to: '/faq' },
+      { label: 'FAQs', to: '/blog?faq#faq' },
       { label: 'reviews', to: '/#reviews' },
     ],
   },

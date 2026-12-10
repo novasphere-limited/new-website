@@ -1,5 +1,5 @@
 import { useEffect } from 'react'
-import { Route, Routes, useLocation } from 'react-router-dom'
+import { Navigate, Route, Routes, useLocation, useParams } from 'react-router-dom'
 import Home from './pages/Home.jsx'
 import Products from './pages/Products.jsx'
 import About from './pages/About.jsx'
@@ -10,10 +10,14 @@ import Careers from './pages/Careers.jsx'
 import CareerDetail from './pages/CareerDetail.jsx'
 import Legal from './pages/Legal.jsx'
 import GetStarted from './pages/GetStarted.jsx'
-import Faq from './pages/Faq.jsx'
-import FaqTopic from './pages/FaqTopic.jsx'
 import CookieConsent from './components/CookieConsent.jsx'
 import QrCard from './components/QrCard.jsx'
+import { faqLink } from './components/faq/FaqParts.jsx'
+
+// The FAQ moved into the blog page; old /faq links land there.
+function OldFaqTopic() {
+  return <Navigate to={faqLink(useParams().id)} replace />
+}
 
 // Router links don't scroll on their own: a new page starts at the top, and a
 // link with a #section lands on that section once the page has rendered.
@@ -50,8 +54,8 @@ export default function App() {
         <Route path="/careers/:ref" element={<CareerDetail />} />
         <Route path="/legal" element={<Legal />} />
         <Route path="/get-started" element={<GetStarted />} />
-        <Route path="/faq" element={<Faq />} />
-        <Route path="/faq/:id" element={<FaqTopic />} />
+        <Route path="/faq" element={<Navigate to={faqLink()} replace />} />
+        <Route path="/faq/:id" element={<OldFaqTopic />} />
         <Route path="*" element={<Home />} />
       </Routes>
       <QrCard />
