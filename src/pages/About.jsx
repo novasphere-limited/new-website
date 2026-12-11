@@ -129,15 +129,16 @@ export default function About() {
           <p className="mt-[8px] max-w-[938px] text-[16px] leading-[1.7] text-[#757575] md:text-[18px] md:leading-[32.5px]">{INTRO}</p>
         </section>
 
-        <div id="story" className="mt-[48px] border-b-[1.6px] border-brand md:mt-[61px]" />
+        <section id="story" className="mt-[48px] flex flex-col gap-[20px] md:mt-[61px]">
+          {STORY.map((p) => (
+            <StoryParagraph key={p.text} {...p} />
+          ))}
+        </section>
 
-        <section className="mt-[40px] flex flex-col gap-[40px] md:mt-[56px]">
+        <div className="mt-[40px] border-b-[1.6px] border-brand md:mt-[56px]" />
+
+        <section className="mt-[40px] md:mt-[56px]">
           <StorySlider />
-          <div className="flex flex-col gap-[20px]">
-            {STORY.map((p) => (
-              <StoryParagraph key={p.text} {...p} />
-            ))}
-          </div>
         </section>
 
         <section id="mission" className="mt-[64px] flex flex-col gap-[24px] md:mt-[88px] lg:flex-row">

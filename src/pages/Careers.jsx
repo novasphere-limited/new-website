@@ -160,12 +160,15 @@ export default function Careers() {
               </Link>
             </div>
           ))}
-          {!roles.length && <p className="px-[24px] py-[48px] text-center text-[14px] text-white/50">No roles match your search.</p>}
+          {!roles.length && (
+            <p className="px-[24px] py-[48px] text-center text-[14px] text-white/50">
+              {JOBS.length ? 'No roles match your search.' : 'There are no open roles right now. Check back soon.'}
+            </p>
+          )}
           <div className="flex justify-between px-[24px] py-[14px] text-[11px] text-white/35">
             <span>
               {roles.length} of {JOBS.length} open roles
             </span>
-            <span className="hidden md:block">Ranges are gross monthly base pay, before equity.</span>
           </div>
         </div>
       </section>

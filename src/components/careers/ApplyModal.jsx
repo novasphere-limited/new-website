@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { CAREERS_EMAIL } from '../../data/careers.js'
-import { BriefcaseIcon, UploadIcon } from '../Icons.jsx'
+import { BriefcaseIcon, CheckIcon, CloseIcon, UploadIcon } from '../Icons.jsx'
 
 const EMPTY = { firstName: '', lastName: '', email: '', phone: '', linkedin: '', portfolio: '', why: '', cv: null, consent: false }
 const REQUIRED = ['firstName', 'lastName', 'email', 'phone', 'why']
@@ -37,7 +37,7 @@ function Steps({ step }) {
                   active ? 'bg-brand text-white' : done ? 'bg-white/15 text-white' : 'bg-white/8'
                 }`}
               >
-                {done ? '✓' : n}
+                {done ? <CheckIcon size={12} /> : n}
               </span>
               {label}
             </span>
@@ -100,7 +100,7 @@ export default function ApplyModal({ job, onClose }) {
             <h2 className="mt-[6px] text-[20px] font-bold text-white">Apply — {job.title}</h2>
           </div>
           <button type="button" onClick={onClose} aria-label="Close" className="flex size-[32px] cursor-pointer items-center justify-center rounded-full bg-white/10 text-white hover:bg-white/20">
-            ✕
+            <CloseIcon size={16} />
           </button>
         </div>
         <Steps step={step} />

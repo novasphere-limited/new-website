@@ -3,7 +3,6 @@ import Footer from '../components/Footer.jsx'
 import Hero from '../components/home/Hero.jsx'
 import FeatureCarousel from '../components/home/FeatureCarousel.jsx'
 import WhyChoose from '../components/home/WhyChoose.jsx'
-import Testimonials from '../components/home/Testimonials.jsx'
 import Faq from '../components/home/Faq.jsx'
 import DownloadApp from '../components/home/DownloadApp.jsx'
 import heroPattern from '../assets/home/hero-pattern.png'
@@ -61,12 +60,11 @@ export default function Home() {
           <div className="h-[56px] xl:h-[80px]" />
           <WhyChoose />
           <div className="flex w-full flex-col items-center gap-[64px] pt-[64px] xl:gap-[96px] xl:pt-[96px]">
-            <Testimonials />
             <Faq />
             <DownloadApp />
           </div>
         </main>
-        <div className="pt-[64px] xl:pt-[96px]">
+        <div className="pt-[40px] xl:pt-[96px]">
           <Footer />
         </div>
       </div>

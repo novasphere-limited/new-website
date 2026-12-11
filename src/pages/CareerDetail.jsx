@@ -2,6 +2,7 @@ import { useState } from 'react'
 import { Link, Navigate, useParams } from 'react-router-dom'
 import PageShell from '../components/PageShell.jsx'
 import ApplyModal from '../components/careers/ApplyModal.jsx'
+import { CheckIcon } from '../components/Icons.jsx'
 import { JOBS, WHO_WE_ARE } from '../data/careers.js'
 
 function Section({ title, children }) {
@@ -71,7 +72,9 @@ export default function CareerDetail() {
                 <div className="grid gap-[12px] md:grid-cols-2">
                   {job.bring.map(([k, v]) => (
                     <div key={k} className="flex gap-[12px] rounded-[12px] border border-white/8 bg-white/[0.02] p-[16px]">
-                      <span className="flex size-[20px] shrink-0 items-center justify-center rounded-full bg-[rgba(0,168,107,0.2)] text-[10px] text-brand">✓</span>
+                      <span className="flex size-[20px] shrink-0 items-center justify-center rounded-full bg-[rgba(0,168,107,0.2)] text-brand">
+                        <CheckIcon size={12} />
+                      </span>
                       <div>
                         <p className="text-[14px] font-semibold text-white">{k}</p>
                         <p className="mt-[4px] text-[13px] leading-[1.55] text-white/50">{v}</p>

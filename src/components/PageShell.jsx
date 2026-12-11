@@ -29,7 +29,7 @@ export default function PageShell({ children }) {
           <Navbar />
         </div>
         <main>{children}</main>
-        <div className="pt-[64px] xl:pt-[96px]">
+        <div className="pt-[40px] xl:pt-[96px]">
           <Footer />
         </div>
       </div>

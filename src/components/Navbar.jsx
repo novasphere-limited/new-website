@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
 import { Link, useLocation } from 'react-router-dom'
 import Logo from './Logo.jsx'
+import { CloseIcon } from './Icons.jsx'
 import arrowDown from '../assets/home/arrow-down.svg'
 import arrowForward from '../assets/home/arrow-forward.svg'
 import { ABOUT_LINK, NAV_MENUS } from '../data/site.js'
@@ -124,7 +125,7 @@ function MobileDock({ open, setOpen, onNavigate }) {
             className="flex size-[48px] cursor-pointer flex-col items-center justify-center gap-[5px] rounded-full border border-brand"
           >
             {open ? (
-              <span className="text-[18px] leading-none text-white">✕</span>
+              <CloseIcon size={18} className="text-white" />
             ) : (
               <>
                 <span className="h-[2px] w-[20px] rounded bg-white" />

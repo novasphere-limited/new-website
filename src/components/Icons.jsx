@@ -100,6 +100,45 @@ export const BriefcaseIcon = (p) => (
   </Icon>
 )
 
+export const CheckIcon = (p) => (
+  <Icon {...p}>
+    <path d="m5 12 5 5 9-10" />
+  </Icon>
+)
+
+export const CloseIcon = (p) => (
+  <Icon {...p}>
+    <path d="M6 6l12 12M18 6 6 18" />
+  </Icon>
+)
+
+export const TrendUpIcon = (p) => (
+  <Icon {...p}>
+    <path d="m3 17 6-6 4 4 8-8M15 7h6v6" />
+  </Icon>
+)
+
+export const TrendDownIcon = (p) => (
+  <Icon {...p}>
+    <path d="m3 7 6 6 4-4 8 8M15 17h6v-6" />
+  </Icon>
+)
+
+export const GridIcon = (p) => (
+  <Icon {...p}>
+    <rect x="3" y="3" width="7" height="7" rx="1.5" />
+    <rect x="14" y="3" width="7" height="7" rx="1.5" />
+    <rect x="3" y="14" width="7" height="7" rx="1.5" />
+    <rect x="14" y="14" width="7" height="7" rx="1.5" />
+  </Icon>
+)
+
+export const FilterIcon = (p) => (
+  <Icon {...p}>
+    <path d="M3 5h18M6 12h12M10 19h4" />
+  </Icon>
+)
+
 export const UploadIcon = (p) => (
   <Icon {...p}>
     <path d="M12 16V4M7 9l5-5 5 5M4 16v3a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-3" />

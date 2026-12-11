@@ -4,12 +4,16 @@ import {
   BellIcon,
   BoltIcon,
   ClockIcon,
+  FilterIcon,
   FingerprintIcon,
+  GridIcon,
   LockIcon,
   MessageIcon,
   PhoneIcon,
   ReceiptIcon,
   SignalIcon,
+  TrendDownIcon,
+  TrendUpIcon,
   TvIcon,
 } from '../components/Icons.jsx'
 import heroRings from '../assets/home/hero-rings.svg'
@@ -76,10 +80,10 @@ const BRANCH_TREE = [
 ]
 
 const REPORTS = [
-  ['↑', 'Income Tracking'],
-  ['↓', 'Expense Breakdown'],
-  ['⊞', 'Branch Performance'],
-  ['≡', 'Filter by date'],
+  [TrendUpIcon, 'Income Tracking'],
+  [TrendDownIcon, 'Expense Breakdown'],
+  [GridIcon, 'Branch Performance'],
+  [FilterIcon, 'Filter by date'],
 ]
 
 const DISPUTE_STEPS = ['Report Issue', 'Upload Proof', 'Review', 'Resolution']
@@ -431,9 +435,11 @@ function Analytics() {
             </p>
           </div>
           <div className="grid gap-[12px] sm:grid-cols-[257.6px_257.6px]">
-            {REPORTS.map(([icon, label]) => (
+            {REPORTS.map(([ItemIcon, label]) => (
               <div key={label} className="flex items-center gap-[8px] rounded-[12px] border-[0.8px] border-[#e8e8f0] bg-white px-[12px] py-[10px]">
-                <span className="flex size-[24px] items-center justify-center rounded-[8px] bg-[rgba(0,168,107,0.1)] text-[14px] font-bold text-brand">{icon}</span>
+                <span className="flex size-[24px] items-center justify-center rounded-[8px] bg-[rgba(0,168,107,0.1)] text-brand">
+                  <ItemIcon size={14} />
+                </span>
                 <span className="text-[14px] leading-[20px] text-[rgba(11,28,48,0.7)]">{label}</span>
               </div>
             ))}
