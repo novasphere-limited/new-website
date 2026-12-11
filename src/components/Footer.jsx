@@ -125,7 +125,7 @@ export default function Footer() {
         PayyMe is a fintech company and is not a bank or an NDIC-insured bank. Banking and related financial services are provided through our
         partners, who are licensed Payment Solution Service Providers (PSSPs) and work with licensed banking institutions to provide banking services.
       </p>
-      <div className="flex w-full max-w-[1090px] flex-col items-center justify-center gap-[4px] pt-0 pb-[104px] md:flex-row md:gap-[24px] lg:h-[104px] lg:py-0">
+      <div className="flex w-full max-w-[1090px] flex-col items-center justify-center gap-[4px] pt-0 pb-[16px] md:flex-row md:gap-[24px] lg:h-[104px] lg:py-0">
         <p className="text-[14px] leading-[26px] whitespace-nowrap capitalize text-muted">© 2026 PayyMe. All rights reserved.</p>
         <button type="button" onClick={openCookieSettings} className="cursor-pointer text-[14px] leading-[26px] text-muted underline hover:text-white">
           Cookie settings
