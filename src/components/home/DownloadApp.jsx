@@ -23,12 +23,14 @@ function Shadow({ x, y, angle }) {
   )
 }
 
+// The screenshots' white screens and saturated cards glare on the dark panel,
+// so they're dimmed and muted a little to sit in it.
 function Phone({ src, x, y, w, h, angle }) {
   return (
     <img
       alt=""
       src={src}
-      className="pointer-events-none absolute max-w-none object-cover"
+      className="pointer-events-none absolute max-w-none object-cover brightness-[0.82] saturate-[0.75]"
       style={{ left: x, top: y, width: w, height: h, transform: `translate(-50%, -50%) rotate(${angle}deg)` }}
     />
   )
