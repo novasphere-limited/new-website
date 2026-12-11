@@ -36,7 +36,7 @@ body {
 /* Room for the floating bottom bar on phones and tablets. */
 @media (max-width: 1023px) {
   body {
-    padding-bottom: 104px;
+    padding-bottom: 96px; /* the 72px bar, 16px below it, 8px above it */
   }
 }
 
