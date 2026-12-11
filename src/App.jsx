@@ -21,8 +21,10 @@ function OldFaqTopic() {
 
 // Router links don't scroll on their own: a new page starts at the top, and a
 // link with a #section lands on that section once the page has rendered.
+// Keyed on every navigation, so a link to the page already open (each product
+// in the menu opens Products) still goes back to the top.
 function ScrollManager() {
-  const { pathname, hash } = useLocation()
+  const { pathname, hash, key } = useLocation()
   useEffect(() => {
     if (!hash) {
       window.scrollTo(0, 0)
@@ -35,7 +37,7 @@ function ScrollManager() {
       else if (tries++ < 20) setTimeout(find, 50)
     }
     find()
-  }, [pathname, hash])
+  }, [pathname, hash, key])
   return null
 }
 
