@@ -1,4 +1,17 @@
 import PageShell from '../components/PageShell.jsx'
+import {
+  BadgeCheckIcon,
+  BellIcon,
+  BoltIcon,
+  ClockIcon,
+  FingerprintIcon,
+  LockIcon,
+  MessageIcon,
+  PhoneIcon,
+  ReceiptIcon,
+  SignalIcon,
+  TvIcon,
+} from '../components/Icons.jsx'
 import heroRings from '../assets/home/hero-rings.svg'
 import heroPhone from '../assets/products/hero-phone.webp'
 import chipA from '../assets/products/chip-a.png'
@@ -47,12 +60,12 @@ const ESCROW_STEPS = [
 ]
 
 const EVERYDAY = [
-  { icon: '📱', title: 'Airtime', body: 'Airtime Top-up on supported networks' },
-  { icon: '⚡', title: 'Electricity', body: 'Prepaid & postpaid meters' },
-  { icon: '📺', title: 'Cable TV', body: 'DStv, GOtv and StarTimes' },
-  { icon: '💬', title: 'Payment Requests', body: "Request money from anyone and track when it's paid.", big: true },
-  { icon: '📶', title: 'Data Bundle', body: 'Buy a data bundle for your mobile number' },
-  { icon: '🧾', title: 'Invoicing for Business', body: 'Every transaction auto-generates a clean, shareable receipt.', big: true },
+  { Icon: PhoneIcon, title: 'Airtime', body: 'Airtime Top-up on supported networks' },
+  { Icon: BoltIcon, title: 'Electricity', body: 'Prepaid & postpaid meters' },
+  { Icon: TvIcon, title: 'Cable TV', body: 'DStv, GOtv and StarTimes' },
+  { Icon: MessageIcon, title: 'Payment Requests', body: "Request money from anyone and track when it's paid.", big: true },
+  { Icon: SignalIcon, title: 'Data Bundle', body: 'Buy a data bundle for your mobile number' },
+  { Icon: ReceiptIcon, title: 'Invoicing for Business', body: 'Every transaction auto-generates a clean, shareable receipt.', big: true },
 ]
 
 const BRANCH_TREE = [
@@ -72,12 +85,12 @@ const REPORTS = [
 const DISPUTE_STEPS = ['Report Issue', 'Upload Proof', 'Review', 'Resolution']
 
 const SECURITY = [
-  ['🔐', '2FA Authentication'],
-  ['👆', 'Biometric Login'],
-  ['📱', 'Device Management'],
-  ['🔔', 'Login Alerts'],
-  ['✓', 'Account Verification'],
-  ['⊡', 'Session Control'],
+  [LockIcon, '2FA Authentication'],
+  [FingerprintIcon, 'Biometric Login'],
+  [PhoneIcon, 'Device Management'],
+  [BellIcon, 'Login Alerts'],
+  [BadgeCheckIcon, 'Account Verification'],
+  [ClockIcon, 'Session Control'],
 ]
 
 function Hero() {
@@ -363,7 +376,7 @@ function Everyday() {
         <div className="mt-[56px] grid gap-[20px] sm:grid-cols-2 lg:grid-cols-3">
           {EVERYDAY.map((c) => (
             <div key={c.title} className="flex min-h-[179.1px] flex-col rounded-[16.815px] border-[0.841px] border-white/80 bg-white/5 p-[25.222px]">
-              <p className="text-[30px] leading-[36px]">{c.icon}</p>
+              <c.Icon size={30} className="text-brand" />
               <p className={`text-[#f8f8f8] font-medium ${c.big ? 'pt-[16px] text-[16px] leading-[24px]' : 'pt-[12px] text-[14px] leading-[20px]'}`}>{c.title}</p>
               <p className={`text-white/50 ${c.big ? 'pt-[8px] text-[14px] leading-[22.75px]' : 'pt-[4px] text-[12px] leading-[16px]'}`}>{c.body}</p>
             </div>
@@ -473,9 +486,9 @@ function Security() {
           </div>
         </div>
         <ul className="grid grid-cols-2 gap-[12px] sm:grid-cols-[257.6px_257.6px]">
-          {SECURITY.map(([icon, label]) => (
+          {SECURITY.map(([ItemIcon, label]) => (
             <li key={label} className="flex items-center gap-[8px] text-[14px] leading-[20px] text-white/50">
-              <span>{icon}</span>
+              <ItemIcon size={18} className="shrink-0 text-brand" />
               {label}
             </li>
           ))}

@@ -3,25 +3,20 @@ import phone from '../../assets/home/why-phone.webp'
 
 const REASONS = [
   {
-    icon: '🌍',
+    title: 'Control',
+    body: 'You decide when your money moves. Review every payment request and choose to approve or decline before your money leaves your account.',
+  },
+  {
     title: 'Security',
-    body: 'Transfer funds securely to over 40 countries with industry-leading exchange rates and rapid delivery.',
+    body: 'Bank-grade security, biometric verification, multi-layer authentication and 24/7 fraud monitoring to keep your money and personal information secure.',
   },
   {
-    icon: '🔒',
-    title: 'Safe, Simple & Convenient',
-    body: 'Bank-grade encryption, biometric authentication, and 24/7 fraud monitoring keep your funds secure.',
+    title: 'Speed',
+    body: 'Real-time payment processing gets your money where it needs to be in seconds. Make payments quickly and seamlessly, without unnecessary delays.',
   },
   {
-    icon: '⚡',
-    title: 'Instant Transfers',
-    body: 'Real-time payment processing so your money arrives in seconds, not days.',
-  },
-  {
-    icon: '📱',
-    title: 'One App, Everything',
-    body: 'Bills, transfers, escrow, invoices — manage your entire financial life from a single dashboard.',
-    large: true,
+    title: 'Convenience',
+    body: 'Manage everyday payments, transfers, bills and payment requests, all from one mobile app.',
   },
 ]
 
@@ -58,12 +53,12 @@ export default function WhyChoose() {
         </div>
 
         <div className="relative mt-[32px] grid gap-[24px] sm:grid-cols-2 xl:mt-[56px] xl:grid-cols-[332px_330px] xl:gap-x-[29px]">
-          {REASONS.map((r) => (
+          {REASONS.map((r, i) => (
             <div
               key={r.title}
-              className="flex flex-col items-start rounded-[16.815px] border-[0.841px] border-white/10 bg-white/5 p-[25.222px] xl:h-[289px]"
+              className="flex flex-col items-start rounded-[16.815px] border-[0.841px] border-white/10 bg-white/5 p-[25.222px] xl:min-h-[289px]"
             >
-              <p className={r.large ? 'h-[46.238px] text-[38.363px] leading-[46.036px]' : 'text-[31.528px] leading-[37.834px]'}>{r.icon}</p>
+              <p className="text-[31.528px] leading-[37.834px] font-bold text-brand">{String(i + 1).padStart(2, '0')}.</p>
               <h3 className="pt-[16.815px] text-[18.917px] leading-[29.426px] font-bold text-white">{r.title}</h3>
               <p className="pt-[8.407px] text-[16px] leading-[1.45] text-white/80 md:max-w-[282px] md:text-[16.815px] md:leading-[23.909px] md:text-white/50">{r.body}</p>
               <div className="hidden pt-[16.815px] md:block">

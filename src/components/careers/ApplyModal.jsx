@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { CAREERS_EMAIL } from '../../data/careers.js'
+import { BriefcaseIcon, UploadIcon } from '../Icons.jsx'
 
 const EMPTY = { firstName: '', lastName: '', email: '', phone: '', linkedin: '', portfolio: '', why: '', cv: null, consent: false }
 const REQUIRED = ['firstName', 'lastName', 'email', 'phone', 'why']
@@ -107,7 +108,9 @@ export default function ApplyModal({ job, onClose }) {
         <div className="flex flex-col gap-[20px] px-[24px] py-[24px] md:px-[24px]">
           <div className="flex items-center justify-between rounded-[12px] border border-brand/30 bg-[rgba(0,168,107,0.08)] px-[16px] py-[14px]">
             <div className="flex items-center gap-[12px]">
-              <span className="flex size-[32px] items-center justify-center rounded-[8px] bg-[rgba(0,168,107,0.2)] text-brand">💼</span>
+              <span className="flex size-[32px] items-center justify-center rounded-[8px] bg-[rgba(0,168,107,0.2)] text-brand">
+                <BriefcaseIcon size={18} />
+              </span>
               <div>
                 <p className="text-[15px] font-semibold text-white">{job.title}</p>
                 <p className="text-[12px] text-brand">
@@ -154,7 +157,9 @@ export default function ApplyModal({ job, onClose }) {
               </Field>
               <Field label="CV / Resume" required>
                 <span className="flex cursor-pointer items-center gap-[16px] rounded-[12px] border border-dashed border-white/20 px-[20px] py-[20px] hover:border-brand">
-                  <span className="flex size-[32px] items-center justify-center rounded-[8px] bg-white/8">⬆</span>
+                  <span className="flex size-[32px] items-center justify-center rounded-[8px] bg-white/8 text-white/70">
+                    <UploadIcon size={18} />
+                  </span>
                   <span className="flex flex-col">
                     <span className="text-[14px] font-medium text-white/70">{form.cv ? form.cv.name : 'Upload CV (PDF, DOC, DOCX)'}</span>
                     <span className="text-[11px] text-white/35">Max 5 MB</span>
