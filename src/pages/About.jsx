@@ -130,6 +130,7 @@ export default function About() {
         </section>
 
         <section id="story" className="mt-[48px] flex flex-col gap-[20px] md:mt-[61px]">
+          <h2 className="mb-[4px] text-[32px] leading-[40px] font-semibold text-[#fffffe] md:mb-[12px] md:text-[40px]">Our Story</h2>
           {STORY.map((p) => (
             <StoryParagraph key={p.text} {...p} />
           ))}
@@ -138,7 +139,6 @@ export default function About() {
         <div className="mt-[40px] border-b-[1.6px] border-brand md:mt-[56px]" />
 
         <section className="mt-[40px] md:mt-[56px]">
-          <h2 className="mb-[24px] text-[32px] leading-[40px] font-semibold text-[#fffffe] md:mb-[32px] md:text-[40px]">Our Story</h2>
           <StorySlider />
         </section>
 
