@@ -29,7 +29,7 @@ const RING_OFFSETS = [
 
 export default function WhyChoose() {
   return (
-    <section className="w-full bg-[#0d0d0d]">
+    <section className="w-full bg-black">
       <div className="relative mx-auto w-full max-w-[1440px] overflow-hidden px-[16px] py-[72px] xl:h-[959px] xl:px-[119px] xl:pb-0 xl:pt-[111px]">
         <div className="hidden xl:block">
           {RING_OFFSETS.map((pos) => (
@@ -40,8 +40,6 @@ export default function WhyChoose() {
             </div>
           ))}
         </div>
-        <div className="absolute left-[1119.4px] top-[-140px] size-[384px] rounded-full bg-brand opacity-30 blur-[120px]" />
-        <div className="absolute left-[-49px] top-[715px] size-[256px] rounded-full bg-[#fde598] opacity-30 blur-[120px]" />
 
         <h2 className="relative text-[30px] leading-[1.5] font-bold text-white md:pt-[12px] md:text-[48px] md:font-semibold">
           Why Choose <span className="text-brand">PayyMe?</span>
